@@ -1,0 +1,14 @@
+{
+  "name": "lyazzat-personal-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trilingual (KK/RU/EN) static personal website — KBTU Software Engineering TSIS #01",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "test": "python3 tests/test_site.py"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0"
+  },
+  "license": "MIT"
+}

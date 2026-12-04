@@ -159,8 +159,18 @@ main { display: block; padding-bottom: 4rem; }
   border-radius: 999px; padding: .5rem 1rem; cursor: pointer; min-height: 44px;
 }
 
+.menu-icon, .menu-icon::before, .menu-icon::after {
+  display: block; width: 16px; height: 1.5px; background: currentColor; border-radius: 2px; position: relative;
+}
+.menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+.menu-icon::before { top: -5px; }
+.menu-icon::after { top: 5px; }
+.menu-toggle[aria-expanded="true"] .menu-icon { background: transparent; }
+.menu-toggle[aria-expanded="true"] .menu-icon::before { top: 0; transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-icon::after { top: 0; transform: rotate(-45deg); }
+
 @media (max-width: 880px) {
-  .menu-toggle { display: inline-flex; }
+  .menu-toggle { display: inline-flex; align-items: center; gap: .55rem; }
   .site-nav {
     position: absolute; left: 0; right: 0; top: 100%;
     background: var(--paper); border-bottom: 1px solid var(--line);
@@ -171,9 +181,13 @@ main { display: block; padding-bottom: 4rem; }
   .nav-list { flex-direction: column; }
   .nav-list a { padding: .85rem 1rem; font-size: 1.05rem; }
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
+  :root { --gutter: 1rem; }
   .brand { font-size: 1.25rem; }
-  .lang-switch button { padding: .35rem .5rem; min-width: 40px; }
+  .header-tools { gap: .4rem; }
+  .lang-switch button { padding: .35rem .45rem; min-width: 38px; }
+  .menu-toggle { padding: 0; width: 44px; height: 44px; justify-content: center; }
+  .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* ---------- Hero ---------- */

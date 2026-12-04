@@ -203,10 +203,12 @@
 
       var subject = t(currentLang, "contact.subject") + " — " + name.slice(0, 80);
       var body = msg.slice(0, 1500) + "\n\n— " + name + " (" + email + ")";
-      status.textContent = t(currentLang, "contact.ok");
-      window.location.href = "mailto:" + TO +
+      var mailto = "mailto:" + TO +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body);
+      form.setAttribute("data-mailto", mailto); // kept for automated tests
+      status.textContent = t(currentLang, "contact.ok");
+      window.location.href = mailto;
     });
   }
 })();

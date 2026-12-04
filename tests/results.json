@@ -1,0 +1,118 @@
+{
+  "base": "http://127.0.0.1:34311",
+  "browser": "Chrome 158.0.8127.88",
+  "results": [
+    {
+      "id": "TC-01",
+      "title": "Navigation: every menu link opens and marks the current page",
+      "req": "FR-01, AC-01",
+      "result": "PASS",
+      "evidence": "5 pages × 5 menu links reachable; aria-current correct; click-through works"
+    },
+    {
+      "id": "TC-02",
+      "title": "Language switch: KK/RU/EN buttons change text, <html lang>, title",
+      "req": "FR-02, NFR-07, AC-02",
+      "result": "PASS",
+      "evidence": "15 page/language combinations: text, lang attribute, title and pressed state correct"
+    },
+    {
+      "id": "TC-03",
+      "title": "Language persists across pages and via ?lang= in shared links",
+      "req": "FR-02, AC-03",
+      "result": "PASS",
+      "evidence": "RU kept after navigating Home→Contact; ?lang=kk link opens in Kazakh in a fresh browser"
+    },
+    {
+      "id": "TC-04",
+      "title": "Translation completeness: same keys, no empty or untranslated values",
+      "req": "FR-03, NFR-07, AC-04",
+      "result": "PASS",
+      "evidence": "171 keys present in kk/ru/en; none empty; all 153 keys used by pages exist"
+    },
+    {
+      "id": "TC-05",
+      "title": "Kazakh & Cyrillic characters render; UTF-8 declared",
+      "req": "NFR-07, AC-05",
+      "result": "PASS",
+      "evidence": "meta charset UTF-8 on all pages; Kazakh letters rendered: іғқңүұәө; no mojibake"
+    },
+    {
+      "id": "TC-06",
+      "title": "Responsive layout: no horizontal scrolling at 320–1366 px",
+      "req": "NFR-01, AC-06",
+      "result": "PASS",
+      "evidence": "75 combinations (5 widths × 5 pages × 3 languages) without overflow"
+    },
+    {
+      "id": "TC-07",
+      "title": "Mobile menu: opens/closes, aria-expanded, Escape closes",
+      "req": "FR-01, NFR-03, AC-07",
+      "result": "PASS",
+      "evidence": "toggle works at 390 px; aria-expanded updates; Escape closes; menu link navigates"
+    },
+    {
+      "id": "TC-08",
+      "title": "Links & assets: no broken internal links, images, fonts, scripts",
+      "req": "FR-08, NFR-05, AC-08",
+      "result": "PASS",
+      "evidence": "53 link checks and all page assets returned 200; mailto links correct"
+    },
+    {
+      "id": "TC-09",
+      "title": "Contact form: validation messages in the selected language",
+      "req": "FR-06, NFR-05, AC-09",
+      "result": "PASS",
+      "evidence": "empty/invalid input blocked; KK messages shown; focus moved; messages re-translated to RU on switch"
+    },
+    {
+      "id": "TC-10",
+      "title": "Contact form: valid input opens a mailto with encoded data, nothing sent to a server",
+      "req": "FR-06, NFR-04, AC-10",
+      "result": "PASS",
+      "evidence": "valid input clears errors, shows status, builds an encoded mailto: link; no POST/PUT request leaves the browser"
+    },
+    {
+      "id": "TC-11",
+      "title": "Accessibility: axe-core finds no serious/critical WCAG 2.1 AA issues",
+      "req": "NFR-03, AC-11",
+      "result": "PASS",
+      "evidence": "18 page/language runs; serious/critical: 0; no violations"
+    },
+    {
+      "id": "TC-12",
+      "title": "Accessibility: one h1, alt text, labels, skip link, keyboard focus",
+      "req": "NFR-03, AC-12",
+      "result": "PASS",
+      "evidence": "single h1 per page, all images have alt, all inputs labelled, skip link is first Tab stop"
+    },
+    {
+      "id": "TC-13",
+      "title": "Graceful failure: site readable with JavaScript disabled; 404 page",
+      "req": "NFR-05, AC-13",
+      "result": "PASS",
+      "evidence": "English fallback visible without JS; nested 404 URL shows styled 404 page; works with storage blocked"
+    },
+    {
+      "id": "TC-14",
+      "title": "Privacy & security: no third-party requests, no console errors under CSP",
+      "req": "NFR-04, NFR-06, AC-14",
+      "result": "PASS",
+      "evidence": "only first-party requests; 0 cookies; 0 console errors with the production CSP"
+    },
+    {
+      "id": "TC-15",
+      "title": "Performance: page weight and load time",
+      "req": "NFR-02, AC-15",
+      "result": "PASS",
+      "evidence": "heaviest page ≈ 274 KB (< 600 KB); DOMContentLoaded < 2 s locally"
+    },
+    {
+      "id": "TC-16",
+      "title": "Repository hygiene: no secrets, placeholders or unused files in public/",
+      "req": "NFR-06, NFR-08, AC-16",
+      "result": "PASS",
+      "evidence": "no secrets/placeholder text found; every asset in public/ is referenced"
+    }
+  ]
+}
