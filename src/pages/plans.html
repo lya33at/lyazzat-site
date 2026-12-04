@@ -1,0 +1,43 @@
+{{> head}}
+  <main id="main">
+    <div class="container">
+      <header class="page-head reveal">
+        <p class="eyebrow" data-i18n="plans.eyebrow">{{plans.eyebrow}}</p>
+        <h1 data-i18n="plans.title">{{plans.title}}</h1>
+        <p class="lead" data-i18n="plans.lead">{{plans.lead}}</p>
+      </header>
+
+      <section class="section" aria-labelledby="road-title">
+        <div class="section-title reveal"><span class="num">01</span><h2 id="road-title" data-i18n="plans.road">{{plans.road}}</h2></div>
+        <ol class="timeline">
+          <li class="reveal"><span class="when" data-i18n="plans.now.when">{{plans.now.when}}</span><h3 data-i18n="plans.now.title">{{plans.now.title}}</h3><p data-i18n="plans.now.text">{{plans.now.text}}</p></li>
+          <li class="reveal"><span class="when" data-i18n="plans.next.when">{{plans.next.when}}</span><h3 data-i18n="plans.next.title">{{plans.next.title}}</h3><p data-i18n="plans.next.text">{{plans.next.text}}</p></li>
+          <li class="reveal"><span class="when" data-i18n="plans.later.when">{{plans.later.when}}</span><h3 data-i18n="plans.later.title">{{plans.later.title}}</h3><p data-i18n="plans.later.text">{{plans.later.text}}</p></li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="skills-title">
+        <div class="section-title reveal"><span class="num">02</span><h2 id="skills-title" data-i18n="plans.skills">{{plans.skills}}</h2></div>
+        <p class="reveal" data-i18n="plans.skills.lead">{{plans.skills.lead}}</p>
+        <ul class="tags reveal">
+          <li data-i18n="plans.sk1">{{plans.sk1}}</li>
+          <li data-i18n="plans.sk2">{{plans.sk2}}</li>
+          <li data-i18n="plans.sk3">{{plans.sk3}}</li>
+          <li data-i18n="plans.sk4">{{plans.sk4}}</li>
+          <li data-i18n="plans.sk5">{{plans.sk5}}</li>
+          <li data-i18n="plans.sk6">{{plans.sk6}}</li>
+          <li data-i18n="plans.sk7">{{plans.sk7}}</li>
+          <li data-i18n="plans.sk8">{{plans.sk8}}</li>
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="proj-title">
+        <div class="section-title reveal"><span class="num">03</span><h2 id="proj-title" data-i18n="plans.proj">{{plans.proj}}</h2></div>
+        <article class="card reveal" style="max-width:760px">
+          <h3 data-i18n="plans.proj.title">{{plans.proj.title}}</h3>
+          <p data-i18n="plans.proj.text">{{plans.proj.text}}</p>
+        </article>
+      </section>
+    </div>
+  </main>
+{{> foot}}

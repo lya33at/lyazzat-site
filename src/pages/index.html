@@ -1,0 +1,54 @@
+{{> head}}
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <p class="eyebrow" data-i18n="home.eyebrow">{{home.eyebrow}}</p>
+          <h1 data-i18n-html="home.title_html">{{home.title_html}}</h1>
+          <p class="lead" data-i18n="home.lead">{{home.lead}}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="education.html" data-internal data-i18n="home.cta1">{{home.cta1}}</a>
+            <a class="btn btn-ghost" href="contact.html" data-internal data-i18n="home.cta2">{{home.cta2}}</a>
+          </div>
+        </div>
+        <figure class="portrait reveal">
+          <img src="assets/img/lyazzat.jpg" width="480" height="600" alt="{{home.photo.alt}}" data-i18n-attr="alt:home.photo.alt" fetchpriority="high">
+          <figcaption data-i18n="home.photo.caption">{{home.photo.caption}}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="glance-title">
+      <div class="container">
+        <div class="section-title reveal"><span class="num">01</span><h2 id="glance-title" data-i18n="home.glance">{{home.glance}}</h2></div>
+        <div class="grid grid-4">
+          <div class="card reveal"><p class="card-label" data-i18n="home.f1.label">{{home.f1.label}}</p><p class="fact" data-i18n="home.f1">{{home.f1}}</p></div>
+          <div class="card reveal"><p class="card-label" data-i18n="home.f2.label">{{home.f2.label}}</p><p class="fact" data-i18n="home.f2">{{home.f2}}</p></div>
+          <div class="card reveal"><p class="card-label" data-i18n="home.f3.label">{{home.f3.label}}</p><p class="fact" data-i18n="home.f3">{{home.f3}}</p></div>
+          <div class="card reveal"><p class="card-label" data-i18n="home.f4.label">{{home.f4.label}}</p><p class="fact" data-i18n="home.f4">{{home.f4}}</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="free-title">
+      <div class="container grid grid-2" style="align-items:center">
+        <div class="reveal">
+          <div class="section-title"><span class="num">02</span><h2 id="free-title" data-i18n="home.free">{{home.free}}</h2></div>
+          <p data-i18n="home.free.text">{{home.free.text}}</p>
+          <p><a href="activities.html" data-internal data-i18n="home.free.link">{{home.free.link}}</a> →</p>
+        </div>
+        <blockquote class="quote reveal"><p data-i18n="home.quote">{{home.quote}}</p></blockquote>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="callout reveal">
+          <h2 data-i18n="home.callout.title">{{home.callout.title}}</h2>
+          <p data-i18n="home.callout.text">{{home.callout.text}}</p>
+          <a class="btn btn-primary" href="contact.html" data-internal data-i18n="home.callout.btn">{{home.callout.btn}}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+{{> foot}}
