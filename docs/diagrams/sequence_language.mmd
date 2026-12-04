@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  actor U as Visitor
+  participant B as Browser (page.html)
+  participant M as main.js
+  participant D as i18n.js (window.I18N)
+  participant S as localStorage
+  U->>B: Open education.html?lang=ru
+  B->>D: load dictionary (kk, ru, en)
+  B->>M: run main.js
+  M->>M: initialLang(): ?lang → storage → browser → "en"
+  M->>D: t("ru", key) for every [data-i18n]
+  D-->>M: Russian strings (fallback to en if missing)
+  M->>B: set text, <html lang="ru">, <title>, meta description
+  M->>B: add ?lang=ru to internal links
+  M->>S: save "ru" (try/catch if blocked)
+  U->>B: Click "ҚАЗ"
+  B->>M: click event on .lang-switch button
+  M->>D: t("kk", key)
+  M->>B: re-render texts, aria-pressed, form errors
+  M->>S: save "kk"
+  U->>B: Click menu link "Контакты"
+  B->>M: contact.html?lang=kk → Kazakh shown immediately

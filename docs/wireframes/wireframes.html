@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Low-fidelity wireframes</title>
+<style>
+body{font:13px/1.3 "Courier New",monospace;margin:20px;color:#333;background:#fff}
+h2{font:bold 15px Arial;margin:0 0 8px}
+.row{display:flex;gap:28px;align-items:flex-start}
+.frame{border:2px solid #333;background:#fafafa;padding:10px}
+.b{border:1.5px dashed #777;background:#eee;padding:6px;margin:6px 0;text-align:center}
+.flex{display:flex;gap:6px}.flex>.b{flex:1}
+.d{width:620px}.m{width:220px}
+.img{height:170px;display:flex;align-items:center;justify-content:center;border-radius:90px 90px 8px 8px}
+.note{font:11px Arial;color:#a33}
+</style></head><body>
+<div class="row">
+ <div><h2>Desktop — Home (1366 px)</h2>
+  <div class="frame d">
+   <div class="flex"><div class="b" style="flex:.6">Brand "Lyazzat N."</div><div class="b" style="flex:2">Home | Education | Beyond study | Plans & skills | Contact</div><div class="b" style="flex:.9">[ҚАЗ][РУС][ENG]</div></div>
+   <div class="flex" style="margin-top:14px"><div style="flex:1.3"><div class="b">eyebrow: Information Systems · KBTU</div><div class="b" style="height:70px">H1: Hi, I'm Lyazzat — future data analyst</div><div class="b" style="height:44px">Lead paragraph (2–3 lines)</div><div class="flex"><div class="b">[About my education]</div><div class="b">[Get in touch]</div></div></div>
+   <div style="flex:1"><div class="b img">PHOTO (arch frame) + caption chip</div></div></div>
+   <div class="b">01 At a glance</div><div class="flex"><div class="b">Studying</div><div class="b">School</div><div class="b">Currently</div><div class="b">Goal</div></div>
+   <div class="flex"><div class="b" style="height:50px">02 Free time + link</div><div class="b" style="height:50px">Quote</div></div>
+   <div class="b" style="background:#555;color:#fff;height:40px">Call-out: Want to talk? [Contact page]</div>
+   <div class="b">Footer: © · Privacy · email</div>
+  </div></div>
+ <div><h2>Mobile — Home (390 px)</h2>
+  <div class="frame m">
+   <div class="flex"><div class="b">Brand</div><div class="b">[KZ RU EN]</div><div class="b" style="flex:.4">☰</div></div>
+   <div class="b img" style="height:130px">PHOTO</div>
+   <div class="b">eyebrow</div><div class="b" style="height:50px">H1</div><div class="b" style="height:40px">Lead</div>
+   <div class="b">[About my education]</div><div class="b">[Get in touch]</div>
+   <div class="b">At a glance — 4 stacked cards</div><div class="b">Free time</div><div class="b">Quote</div><div class="b">Call-out</div><div class="b">Footer</div>
+   <p class="note">☰ opens full-width menu below header</p>
+  </div></div>
+</div>
+<div class="row" style="margin-top:26px">
+ <div><h2>Desktop — Education / inner pages</h2>
+  <div class="frame d">
+   <div class="b">Header (same on every page, current item highlighted)</div>
+   <div class="b" style="width:60%">eyebrow · H1 · lead</div>
+   <div class="b">01 My path — vertical timeline: KBTU (2024–now) → School No. 56, Aktobe</div>
+   <div class="b">02 Completed subjects</div>
+   <div class="flex"><div class="b" style="height:60px">Card: Programming & CS</div><div class="b" style="height:60px">Card: Data & maths</div></div>
+   <div class="flex"><div class="b" style="height:44px">Card: Information systems</div><div class="b" style="height:44px">Card: Languages & humanities</div></div>
+   <div class="b">03 Studying now — tag chips</div>
+   <div class="b">Footer</div>
+  </div></div>
+ <div><h2>Mobile — Contact (390 px)</h2>
+  <div class="frame m">
+   <div class="flex"><div class="b">Brand</div><div class="b">[KZ RU EN]</div><div class="b" style="flex:.4">☰</div></div>
+   <div class="b">eyebrow · H1 · lead</div><div class="b">Email card (mailto link)</div>
+   <div class="b">Form: Name</div><div class="b">Form: Email</div><div class="b" style="height:50px">Form: Message</div>
+   <div class="b">Note: opens email app</div><div class="b">[Open in email app]</div><div class="b">§ Privacy statement (5 points)</div><div class="b">Footer</div>
+   <p class="note">Errors appear under each field in current language</p>
+  </div></div>
+</div>
+</body></html>

@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:34311",
+  "base": "http://127.0.0.1:52013",
   "browser": "Chrome 158.0.8127.88",
   "results": [
     {
@@ -14,7 +14,7 @@
       "title": "Language switch: KK/RU/EN buttons change text, <html lang>, title",
       "req": "FR-02, NFR-07, AC-02",
       "result": "PASS",
-      "evidence": "15 page/language combinations: text, lang attribute, title and pressed state correct"
+      "evidence": "15 page/language combinations: h1 and body text equal the dictionary; lang attribute, title and pressed state correct"
     },
     {
       "id": "TC-03",
@@ -28,28 +28,28 @@
       "title": "Translation completeness: same keys, no empty or untranslated values",
       "req": "FR-03, NFR-07, AC-04",
       "result": "PASS",
-      "evidence": "171 keys present in kk/ru/en; none empty; all 153 keys used by pages exist"
+      "evidence": "173 keys present in kk/ru/en; none empty; all 154 keys used by pages exist"
     },
     {
       "id": "TC-05",
       "title": "Kazakh & Cyrillic characters render; UTF-8 declared",
       "req": "NFR-07, AC-05",
       "result": "PASS",
-      "evidence": "meta charset UTF-8 on all pages; Kazakh letters rendered: іғқңүұәө; no mojibake"
+      "evidence": "meta charset UTF-8 on all pages; Kazakh letters rendered: іғқңүұәө; no mojibake; Cyrillic-ext subsets of both fonts loaded"
     },
     {
       "id": "TC-06",
-      "title": "Responsive layout: no horizontal scrolling at 320–1366 px",
+      "title": "Responsive layout: no horizontal scrolling at 320–1920 px",
       "req": "NFR-01, AC-06",
       "result": "PASS",
-      "evidence": "75 combinations (5 widths × 5 pages × 3 languages) without overflow"
+      "evidence": "90 combinations (6 widths 320–1920 px × 5 pages × 3 languages) without overflow"
     },
     {
       "id": "TC-07",
       "title": "Mobile menu: opens/closes, aria-expanded, Escape closes",
       "req": "FR-01, NFR-03, AC-07",
       "result": "PASS",
-      "evidence": "toggle works at 390 px; aria-expanded updates; Escape closes; menu link navigates"
+      "evidence": "toggle works at 390 px; aria-expanded updates; Tab enters the menu; Escape and tap outside close it; menu link navigates"
     },
     {
       "id": "TC-08",
@@ -70,7 +70,7 @@
       "title": "Contact form: valid input opens a mailto with encoded data, nothing sent to a server",
       "req": "FR-06, NFR-04, AC-10",
       "result": "PASS",
-      "evidence": "valid input clears errors, shows status, builds an encoded mailto: link; no POST/PUT request leaves the browser"
+      "evidence": "valid input clears errors, shows status, builds an encoded mailto: link; over-long Cyrillic message blocked with an error; no POST/PUT request leaves the browser"
     },
     {
       "id": "TC-11",
@@ -91,28 +91,28 @@
       "title": "Graceful failure: site readable with JavaScript disabled; 404 page",
       "req": "NFR-05, AC-13",
       "result": "PASS",
-      "evidence": "English fallback visible without JS; nested 404 URL shows styled 404 page; works with storage blocked"
+      "evidence": "English fallback and mobile menu work without JS, form hidden (no data to server); nested 404 URL shows styled 404 page; works with storage blocked"
     },
     {
       "id": "TC-14",
       "title": "Privacy & security: no third-party requests, no console errors under CSP",
       "req": "NFR-04, NFR-06, AC-14",
       "result": "PASS",
-      "evidence": "only first-party requests; 0 cookies; 0 console errors with the production CSP"
+      "evidence": "only first-party requests; 0 cookies; 0 console errors under a strict CSP without unsafe-inline; security headers present"
     },
     {
       "id": "TC-15",
       "title": "Performance: page weight and load time",
       "req": "NFR-02, AC-15",
       "result": "PASS",
-      "evidence": "heaviest page ≈ 274 KB (< 600 KB); DOMContentLoaded < 2 s locally"
+      "evidence": "heaviest page ≈ 277 KB (< 600 KB); DOMContentLoaded < 2 s locally"
     },
     {
       "id": "TC-16",
       "title": "Repository hygiene: no secrets, placeholders or unused files in public/",
       "req": "NFR-06, NFR-08, AC-16",
       "result": "PASS",
-      "evidence": "no secrets/placeholder text found; every asset in public/ is referenced"
+      "evidence": "no secrets/placeholder text; every asset referenced; public/ matches build output; no inline styles or scripts"
     }
   ]
 }

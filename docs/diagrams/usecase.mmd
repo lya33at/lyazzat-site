@@ -1,0 +1,24 @@
+flowchart LR
+  V(["Visitor<br/>(teacher, recruiter, classmate)"])
+  O(["Owner<br/>Lyazzat"])
+  M(["Visitor's email app"])
+  subgraph S["Personal website"]
+    UC1(["Browse sections"])
+    UC2(["Switch language KK / RU / EN"])
+    UC3(["Read education & subjects"])
+    UC4(["Read activities & plans"])
+    UC5(["Send message via contact form"])
+    UC6(["Read privacy statement"])
+    UC7(["Update content in i18n.js"])
+    UC8(["Build, test & deploy"])
+  end
+  V --- UC1
+  V --- UC2
+  V --- UC3
+  V --- UC4
+  V --- UC5
+  V --- UC6
+  UC5 -. "include: validate input" .-> UC5
+  UC5 --> M
+  O --- UC7
+  O --- UC8

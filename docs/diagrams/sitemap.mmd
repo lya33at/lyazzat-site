@@ -1,0 +1,13 @@
+flowchart TD
+  H["Home<br/>index.html"] --> E["Education<br/>education.html"]
+  H --> A["Beyond study<br/>activities.html"]
+  H --> P["Plans & skills<br/>plans.html"]
+  H --> C["Contact<br/>contact.html"]
+  C --> PR["#privacy<br/>Privacy statement"]
+  X["Any unknown URL"] -.-> N["404.html"]
+  N -.-> H
+  L(("KK / RU / EN switcher<br/>+ ?lang= on every page")) -.- H
+  L -.- E
+  L -.- A
+  L -.- P
+  L -.- C

@@ -1,0 +1,70 @@
+classDiagram
+  direction LR
+  class Page {
+    <<HTML document>>
+    +data-page : index|education|activities|plans|contact|404
+    +[data-i18n] elements
+    +[data-i18n-html] elements
+    +[data-i18n-attr] elements
+  }
+  class Header {
+    <<partial: src/partials/head.html>>
+    +brand
+    +nav.site-nav
+    +LangSwitch
+    +MenuToggle
+  }
+  class Footer {
+    <<partial: src/partials/foot.html>>
+    +privacy link
+    +email link
+  }
+  class I18N {
+    <<assets/js/i18n.js>>
+    +kk : Map~key, string~
+    +ru : Map~key, string~
+    +en : Map~key, string~
+  }
+  class MainJS {
+    <<assets/js/main.js>>
+    -SUPPORTED = [kk, ru, en]
+    +initialLang() string
+    +t(lang, key) string
+    +applyLang(lang)
+    +updateLinks(lang)
+    +menu toggle()
+    +reveal animation()
+    +validate contact form()
+  }
+  class StyleCSS {
+    <<assets/css/style.css>>
+    +design tokens
+    +layout & components
+    +responsive breakpoints
+    +reduced-motion
+  }
+  class BuildPy {
+    <<tools/build.py>>
+    +load_dictionary(lang) dict
+    +render(page, en) str
+  }
+  class TestSuite {
+    <<tests/test_site.py>>
+    +TC-01 … TC-16
+  }
+  class Htaccess {
+    <<public/.htaccess>>
+    +HTTPS redirect
+    +ErrorDocument 404
+    +security headers / CSP
+  }
+  Page *-- Header
+  Page *-- Footer
+  Page ..> I18N : loads
+  Page ..> MainJS : loads
+  Page ..> StyleCSS : styled by
+  MainJS ..> I18N : reads strings
+  BuildPy ..> Page : generates from src/
+  BuildPy ..> I18N : English fallback text
+  TestSuite ..> Page : verifies in Chrome
+  Htaccess ..> Page : served with

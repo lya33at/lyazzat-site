@@ -27,25 +27,28 @@ import urllib.request
 
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tools"))
+import build  # noqa: E402  (shared dictionary parser and page renderer — one implementation)
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 PAGES = ["index", "education", "activities", "plans", "contact"]
 LANGS = ["kk", "ru", "en"]
 KAZAKH_LETTERS = set("әғқңөұүһі")
-CHROME = os.environ.get("CHROME_PATH", "/usr/bin/google-chrome")
+CHROME = os.environ.get("CHROME_PATH") or ("/usr/bin/google-chrome" if os.path.exists("/usr/bin/google-chrome") else None)
 AXE = ROOT / "node_modules" / "axe-core" / "axe.min.js"
 
 
-def csp_from_htaccess():
-    m = re.search(r'Content-Security-Policy "([^"]+)"', (PUBLIC / ".htaccess").read_text())
-    return m.group(1)
+def headers_from_htaccess():
+    """All 'Header set' lines of .htaccess, so the test server behaves like production."""
+    return re.findall(r'Header (?:always )?set (\S+) "([^"]+)"', (PUBLIC / ".htaccess").read_text())
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     """Static server that mimics the production headers and 404 page."""
     def end_headers(self):
-        self.send_header("Content-Security-Policy", csp_from_htaccess())
-        self.send_header("X-Content-Type-Options", "nosniff")
+        for name, value in headers_from_htaccess():
+            self.send_header(name, value)
         super().end_headers()
 
     def send_error(self, code, message=None, explain=None):
@@ -75,19 +78,8 @@ def start_server():
 
 
 def load_dict():
-    """Load the i18n dictionary by evaluating i18n.js in the browser later; here parse via node-free regex."""
-    text = (PUBLIC / "assets" / "js" / "i18n.js").read_text(encoding="utf-8")
-    out = {}
-    for lang in LANGS:
-        start = text.index(f"\n  {lang}: {{")
-        end = text.index("\n  }", start)
-        d = {}
-        for line in text[start:end].splitlines():
-            line = line.strip().rstrip(",")
-            if line.startswith('"'):
-                d.update(json.loads("{" + line + "}"))
-        out[lang] = d
-    return out
+    """Load the kk/ru/en dictionaries with the same parser the build uses."""
+    return {lang: build.load_dictionary(lang) for lang in LANGS}
 
 
 RESULTS = []
@@ -136,9 +128,12 @@ def t_lang_switch(ctx, base):
             assert page.get_attribute("html", "lang") == lang
             assert page.title() == d[lang][f"meta.{p}.title"], f"{p}/{lang}: title {page.title()}"
             assert page.get_attribute(f'.lang-switch button[data-lang="{lang}"]', "aria-pressed") == "true"
-            h1 = page.inner_text("h1")
-            assert h1.strip(), "empty h1"
-    return "15 page/language combinations: text, lang attribute, title and pressed state correct"
+            key = page.get_attribute("h1", "data-i18n") or page.get_attribute("h1", "data-i18n-html")
+            expected = re.sub(r"<[^>]+>", "", d[lang][key])
+            assert page.inner_text("h1").strip() == expected.strip(), f"{p}/{lang}: h1 not translated"
+            first_p = page.get_attribute("main p[data-i18n]", "data-i18n")
+            assert page.text_content(f'main p[data-i18n="{first_p}"]') == d[lang][first_p], f"{p}/{lang}: body text not translated"
+    return "15 page/language combinations: h1 and body text equal the dictionary; lang attribute, title and pressed state correct"
 
 
 @test("TC-03", "Language persists across pages and via ?lang= in shared links", "FR-02, AC-03")
@@ -165,9 +160,7 @@ def t_i18n_complete(ctx, base):
     for l in LANGS:
         empty = [k for k, v in d[l].items() if not v.strip()]
         assert not empty, f"{l} empty: {empty}"
-    same = [k for k in d["en"] if d["en"][k] == d["kk"][k] == d["ru"][k] and not k.startswith("meta")]
-    allowed = {"edu.now.1"}  # 'IT аудит' vs 'IT Audit' differ; list kept for review
-    suspicious = [k for k in same if k not in allowed]
+    suspicious = [k for k in d["en"] if d["en"][k] == d["kk"][k] == d["ru"][k]]
     assert not suspicious, f"identical in all 3 languages (untranslated?): {suspicious}"
     # every key used by a page exists
     html_keys = set()
@@ -185,22 +178,23 @@ def t_utf8(ctx, base):
     found = set()
     for p in PAGES:
         r = page.goto(f"{base}/{p}.html?lang=kk")
-        assert "charset=utf-8" in (r.headers.get("content-type", "").lower()) or True
+        assert "charset=utf-8" in r.headers.get("content-type", "").lower(), f"{p}: {r.headers.get('content-type')}"
         assert page.eval_on_selector("meta[charset]", "e => e.getAttribute('charset')").upper() == "UTF-8"
         text = page.inner_text("main").lower()
         found |= KAZAKH_LETTERS & set(text)
         assert "�" not in text and "Ã" not in text, "mojibake found"
     assert len(found) >= 7, f"only found {found}"
-    # the browser actually uses the web font for Kazakh glyphs (no fallback boxes)
-    ok = page.evaluate("document.fonts.check('16px Inter', 'әғқңөұүһі')")
-    assert ok, "Inter font not available for Kazakh letters"
-    return f"meta charset UTF-8 on all pages; Kazakh letters rendered: {''.join(sorted(found))}; no mojibake"
+    # The Cyrillic-extended font files (which contain ә ғ қ ң ө ұ ү һ) were actually downloaded and used.
+    page.evaluate("document.fonts.ready")
+    loaded = page.evaluate("""() => [...document.fonts].filter(f => f.status === 'loaded' && f.unicodeRange.includes('U+460-52F')).map(f => f.family)""")
+    assert any("Inter" in f for f in loaded) and any("Cormorant" in f for f in loaded), f"cyrillic-ext fonts not loaded: {loaded}"
+    return f"meta charset UTF-8 on all pages; Kazakh letters rendered: {''.join(sorted(found))}; no mojibake; Cyrillic-ext subsets of both fonts loaded"
 
 
-@test("TC-06", "Responsive layout: no horizontal scrolling at 320–1366 px", "NFR-01, AC-06")
+@test("TC-06", "Responsive layout: no horizontal scrolling at 320–1920 px", "NFR-01, AC-06")
 def t_responsive(ctx, base):
     b = ctx.browser
-    widths = [320, 390, 768, 1024, 1366]
+    widths = [320, 390, 768, 1024, 1366, 1920]
     problems = []
     for w in widths:
         c = b.new_context(viewport={"width": w, "height": 800})
@@ -213,7 +207,7 @@ def t_responsive(ctx, base):
                     problems.append(f"{p}/{lang}@{w}px: {sw}")
         c.close()
     assert not problems, problems
-    return f"75 combinations (5 widths × 5 pages × 3 languages) without overflow"
+    return f"90 combinations (6 widths 320–1920 px × 5 pages × 3 languages) without overflow"
 
 
 @test("TC-07", "Mobile menu: opens/closes, aria-expanded, Escape closes", "FR-01, NFR-03, AC-07")
@@ -226,11 +220,19 @@ def t_mobile_menu(ctx, base):
     assert page.is_visible("#site-nav") and page.get_attribute(".menu-toggle", "aria-expanded") == "true"
     page.keyboard.press("Escape")
     assert not page.is_visible("#site-nav") and page.get_attribute(".menu-toggle", "aria-expanded") == "false"
+    # keyboard: after opening the menu, Tab goes into the menu links
+    page.focus(".menu-toggle")
+    page.keyboard.press("Enter")
+    page.keyboard.press("Tab")
+    assert page.evaluate("document.activeElement.closest('#site-nav') !== null"), "Tab did not enter the menu"
+    # tap outside closes
+    page.mouse.click(200, 800)
+    assert not page.is_visible("#site-nav"), "tap outside did not close the menu"
     page.click(".menu-toggle")
     page.click('.nav-list a[data-nav="plans"]')
     assert "plans.html" in page.url
     c.close()
-    return "toggle works at 390 px; aria-expanded updates; Escape closes; menu link navigates"
+    return "toggle works at 390 px; aria-expanded updates; Tab enters the menu; Escape and tap outside close it; menu link navigates"
 
 
 @test("TC-08", "Links & assets: no broken internal links, images, fonts, scripts", "FR-08, NFR-05, AC-08")
@@ -291,7 +293,10 @@ def t_form_submit(ctx, base):
     mailto = page.get_attribute("#contact-form", "data-mailto")
     assert mailto.startswith("mailto:l_nurperzentova@kbtu.kz?subject="), mailto
     assert "%26%20check%3F" in mailto and "%3Cb%3E" in mailto, "special characters not encoded"
-    return "valid input clears errors, shows status, builds an encoded mailto: link; no POST/PUT request leaves the browser"
+    page.fill("#message", "Сәлем! " * 140)
+    page.click("#contact-form button[type=submit]")
+    assert page.get_attribute("#message", "aria-invalid") == "true", "over-long mailto not blocked"
+    return "valid input clears errors, shows status, builds an encoded mailto: link; over-long Cyrillic message blocked with an error; no POST/PUT request leaves the browser"
 
 
 @test("TC-11", "Accessibility: axe-core finds no serious/critical WCAG 2.1 AA issues", "NFR-03, AC-11")
@@ -329,10 +334,11 @@ def t_a11y_manual(ctx, base):
     page.goto(f"{base}/contact.html?lang=en")
     for fid in ["name", "email", "message"]:
         assert page.locator(f'label[for="{fid}"]').count() == 1
+    page.wait_for_load_state("networkidle")
     page.keyboard.press("Tab")
-    assert page.evaluate("document.activeElement.className") == "skip-link"
+    assert page.evaluate("document.activeElement.className") == "skip-link", "skip link is not the first Tab stop"
     page.keyboard.press("Enter")
-    assert page.url.endswith("#main")
+    page.wait_for_function("location.hash === '#main'", timeout=3000)
     return "single h1 per page, all images have alt, all inputs labelled, skip link is first Tab stop"
 
 
@@ -349,6 +355,15 @@ def t_nojs(ctx, base):
     css_ok = page.evaluate("getComputedStyle(document.body).backgroundColor")
     assert css_ok == "rgb(247, 242, 235)", f"404 page unstyled: {css_ok}"
     c.close()
+    # no JavaScript on a phone: menu visible, form hidden (never submitted to server), note shown
+    cm = ctx.browser.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844})
+    pm = cm.new_page()
+    pm.goto(f"{base}/contact.html")
+    assert pm.is_visible('.nav-list a[data-nav="education"]'), "menu hidden without JS on mobile"
+    assert not pm.is_visible("#contact-form") and pm.is_visible(".nojs-note"), "form shown without JS"
+    sw = pm.evaluate("document.documentElement.scrollWidth")
+    assert sw <= 390, f"no-JS mobile overflow {sw}"
+    cm.close()
     # storage blocked
     c2 = ctx.browser.new_context()
     p2 = c2.new_page()
@@ -359,7 +374,7 @@ def t_nojs(ctx, base):
     p2.click('.lang-switch button[data-lang="kk"]')
     assert p2.get_attribute("html", "lang") == "kk" and not errors, errors
     c2.close()
-    return "English fallback visible without JS; nested 404 URL shows styled 404 page; works with storage blocked"
+    return "English fallback and mobile menu work without JS, form hidden (no data to server); nested 404 URL shows styled 404 page; works with storage blocked"
 
 
 @test("TC-14", "Privacy & security: no third-party requests, no console errors under CSP", "NFR-04, NFR-06, AC-14")
@@ -377,7 +392,13 @@ def t_privacy(ctx, base):
     assert not console, console
     cookies = ctx.cookies()
     assert not cookies, cookies
-    return "only first-party requests; 0 cookies; 0 console errors with the production CSP"
+    r = page.goto(f"{base}/index.html")
+    for h in ["content-security-policy", "x-content-type-options", "referrer-policy", "x-frame-options"]:
+        assert h in r.headers, f"missing header {h}"
+    assert "unsafe-inline" not in r.headers["content-security-policy"], "CSP allows inline code"
+    if base.startswith("https://"):
+        assert "strict-transport-security" in r.headers, "HSTS missing on deployed site"
+    return "only first-party requests; 0 cookies; 0 console errors under a strict CSP without unsafe-inline; security headers present"
 
 
 @test("TC-15", "Performance: page weight and load time", "NFR-02, AC-15")
@@ -386,7 +407,7 @@ def t_perf(ctx, base):
     for p in PAGES:
         page = ctx.new_page()
         sizes = []
-        page.on("response", lambda r, sizes=sizes: sizes.append(int(r.headers.get("content-length", 0) or 0)))
+        page.on("response", lambda r, sizes=sizes: sizes.append(len(r.body()) if r.ok else 0))
         page.goto(f"{base}/{p}.html?lang=en")
         page.wait_for_load_state("networkidle")
         worst = max(worst, sum(sizes))
@@ -414,8 +435,14 @@ def t_hygiene(ctx, base):
             name = asset.name
             if not any(u.endswith(name) for u in used):
                 bad.append(f"unused asset {asset.relative_to(ROOT)}")
+    en = build.load_dictionary("en")
+    for src in (ROOT / "src" / "pages").glob("*.html"):
+        if build.render(src.stem, en) != (PUBLIC / f"{src.stem}.html").read_text(encoding="utf-8"):
+            bad.append(f"public/{src.stem}.html is out of date — run tools/build.py")
+    inline = [f.name for f in PUBLIC.glob("*.html") if re.search(r'\sstyle="|\son[a-z]+="|<script>', f.read_text())]
+    bad += [f"inline style/script in {n}" for n in inline]
     assert not bad, bad
-    return "no secrets/placeholder text found; every asset in public/ is referenced"
+    return "no secrets/placeholder text; every asset referenced; public/ matches build output; no inline styles or scripts"
 
 
 # ---------------------------------------------------------------- runner
@@ -427,7 +454,7 @@ def main():
         srv, base = start_server()
     print(f"Testing {base}\n")
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=CHROME, args=["--no-sandbox"])
+        browser = pw.chromium.launch(executable_path=CHROME, args=["--no-sandbox"]) if CHROME else pw.chromium.launch()
         for fn in TESTS:
             tc_id, title, req = fn.meta
             ctx = browser.new_context(viewport={"width": 1366, "height": 900})

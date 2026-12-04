@@ -66,7 +66,7 @@
   --card: #fffdf9;
   --ink: #2b211c;
   --ink-soft: #5e5048;
-  --accent: #9b4a34;       /* terracotta, 6.2:1 on --paper */
+  --accent: #9b4a34;       /* terracotta, 5.5:1 on --paper (WCAG AA) */
   --accent-soft: #e9d3c4;
   --line: #ddd0c1;
   --focus: #1f5f8b;
@@ -109,10 +109,13 @@ em { font-family: var(--serif); font-style: italic; color: var(--accent); font-s
   background: var(--ink); color: var(--paper); padding: .6rem 1rem; border-radius: 8px;
 }
 .skip-link:focus { top: 1rem; }
-.visually-hidden {
-  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
-  clip: rect(0 0 0 0); white-space: nowrap;
-}
+/* Utility classes (replace former inline styles so the CSP can forbid them) */
+.align-center { align-items: center; }
+.align-start { align-items: start; }
+.narrow { max-width: 760px; }
+.mb-2 { margin-bottom: 2rem; }
+.mt-2 { margin-top: 2rem; }
+.h2-sm { font-size: 2rem; }
 
 /* ---------- Layout ---------- */
 .container { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
@@ -170,7 +173,8 @@ main { display: block; padding-bottom: 4rem; }
 .menu-toggle[aria-expanded="true"] .menu-icon::after { top: 0; transform: rotate(-45deg); }
 
 @media (max-width: 880px) {
-  .menu-toggle { display: inline-flex; align-items: center; gap: .55rem; }
+  .menu-toggle { display: inline-flex; align-items: center; gap: .55rem; order: 3; }
+  .header-tools { order: 2; margin-left: auto; }
   .site-nav {
     position: absolute; left: 0; right: 0; top: 100%;
     background: var(--paper); border-bottom: 1px solid var(--line);
@@ -187,7 +191,8 @@ main { display: block; padding-bottom: 4rem; }
   .header-tools { gap: .4rem; }
   .lang-switch button { padding: .35rem .45rem; min-width: 38px; }
   .menu-toggle { padding: 0; width: 44px; height: 44px; justify-content: center; }
-  .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* label hidden visually on small phones but still read by screen readers */
+  .visually-hidden-sm { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 /* ---------- Hero ---------- */
@@ -310,12 +315,24 @@ main { display: block; padding-bottom: 4rem; }
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--ink-soft); font-size: .9rem; }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-.site-footer a { color: var(--ink-soft); }
+.site-footer a { color: var(--ink-soft); display: inline-block; padding: .45rem 0; min-height: 36px; }
 
 /* ---------- Motion ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
+
+/* ---------- Without JavaScript ---------- */
+.nojs-note { display: none; }
+.no-js .nojs-note { display: block; font-weight: 500; }
+.no-js #contact-form { display: none; }          /* form needs JS; never submit visitor data to the server */
+.no-js .lang-switch, .no-js .menu-toggle { display: none; }
+@media (max-width: 880px) {
+  .no-js .site-nav { display: block; position: static; padding: 0 0 .5rem; border: 0; background: none; width: 100%; }
+  .no-js .header-inner { flex-wrap: wrap; }
+  .no-js .nav-list { flex-direction: row; flex-wrap: wrap; }
+  .no-js .nav-list a { padding: .5rem .7rem; font-size: .95rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
@@ -327,4 +344,6 @@ main { display: block; padding-bottom: 4rem; }
   .site-header, .site-footer, .hero-actions, .skip-link { display: none; }
   body { background: #fff; }
   .card { box-shadow: none; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .nav-list, .lang-switch, .menu-toggle { display: none !important; }
 }

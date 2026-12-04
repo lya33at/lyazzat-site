@@ -28,13 +28,17 @@ I18N = PUBLIC / "assets" / "js" / "i18n.js"
 def load_dictionary(lang: str) -> dict:
     """Read one language block from i18n.js. Each entry is on its own line: "key": "value","""
     text = I18N.read_text(encoding="utf-8")
-    start = text.index(f"\n  {lang}: {{")
+    start = text.index("{", text.index(f"\n  {lang}: {{")) + 1
     end = text.index("\n  }", start)
     entries = {}
-    for line in text[start:end].splitlines():
+    for number, line in enumerate(text[start:end].splitlines(), start=1):
         line = line.strip().rstrip(",")
-        if line.startswith('"'):
-            entries.update(json.loads("{" + line + "}"))
+        if not line:
+            continue
+        if not line.startswith('"'):
+            raise ValueError(f"i18n.js ({lang} block, line {number}): cannot parse {line[:60]!r} — "
+                             "each entry must be one line: \"key\": \"value\",")
+        entries.update(json.loads("{" + line + "}"))
     return entries
 
 

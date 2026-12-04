@@ -17,6 +17,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" data-internal data-i18n-html="brand_html">Lyazzat <span>N.</span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label visually-hidden-sm" data-i18n="menu">Menu</span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main menu" data-i18n-attr="aria-label:nav.label">
         <ul class="nav-list">
           <li><a href="index.html" data-internal data-nav="index" data-i18n="nav.home">Home</a></li>
@@ -32,7 +33,6 @@
           <button type="button" data-lang="ru" lang="ru" aria-pressed="false" title="Русский">РУС</button>
           <button type="button" data-lang="en" lang="en" aria-pressed="true" title="English">ENG</button>
         </div>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label" data-i18n="menu">Menu</span></button>
       </div>
     </div>
   </header>
@@ -45,14 +45,15 @@
         <p class="lead" data-i18n="contact.lead">The easiest way to reach me is my university email.</p>
       </header>
 
-      <div class="section grid grid-2" style="align-items:start">
+      <div class="section grid grid-2 align-start">
         <section class="card reveal" aria-labelledby="email-title">
           <p class="card-label" id="email-title" data-i18n="contact.email.label">Email</p>
           <p class="fact"><a href="mailto:l_nurperzentova@kbtu.kz">l_nurperzentova@kbtu.kz</a></p>
         </section>
 
         <section class="card reveal" aria-labelledby="form-title">
-          <h2 id="form-title" style="font-size:2rem" data-i18n="contact.form">Write a message</h2>
+          <h2 id="form-title" class="h2-sm" data-i18n="contact.form">Write a message</h2>
+          <p class="nojs-note" data-i18n="contact.nojs">JavaScript is turned off in your browser, so the form is hidden. Please write to me directly at l_nurperzentova@kbtu.kz.</p>
           <form id="contact-form" class="form" novalidate>
             <div class="field">
               <label for="name" data-i18n="contact.name">Your name</label>
@@ -66,7 +67,7 @@
             </div>
             <div class="field">
               <label for="message" data-i18n="contact.msg">Message</label>
-              <textarea id="message" name="message" maxlength="1500" required aria-describedby="message-error"></textarea>
+              <textarea id="message" name="message" maxlength="1000" required aria-describedby="message-error"></textarea>
               <p class="error" id="message-error" aria-live="polite"></p>
             </div>
             <p class="form-note" data-i18n="contact.note">This form does not send or store anything on a server. It opens the message, ready to send, in your email app.</p>
@@ -78,7 +79,7 @@
 
       <section class="section" id="privacy" aria-labelledby="privacy-title">
         <div class="section-title reveal"><span class="num">§</span><h2 id="privacy-title" data-i18n="privacy.title">Privacy statement</h2></div>
-        <ul class="subject-list reveal" style="max-width:760px">
+        <ul class="subject-list reveal narrow">
           <li data-i18n="privacy.1">This site uses no cookies, analytics or trackers.</li>
           <li data-i18n="privacy.2">The only thing saved in your browser (localStorage) is your language choice.</li>
           <li data-i18n="privacy.3">The contact form does not send data to any server.</li>

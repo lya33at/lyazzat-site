@@ -1,0 +1,32 @@
+# Test plan (T6)
+
+## Automated tests — `python3 tests/test_site.py`
+16 tests (TC-01…TC-16) run in headless Chrome via Playwright, with axe-core for accessibility.
+The local test server sends the same Content-Security-Policy as `public/.htaccess`.
+Results: `tests/results.md` / `tests/results.json`. The same suite runs against the live site with
+`BASE_URL=https://<subdomain> python3 tests/test_site.py`.
+
+## Manual tests on the deployed site (after upload to InfinityFree)
+| ID | Check | Steps | Expected | AC |
+|---|---|---|---|---|
+| MT-01 | HTTPS | Open `http://<subdomain>/` | Redirect to `https://`, padlock shown, no certificate warning | AC-17 |
+| MT-02 | Live languages & assets | On every page press ҚАЗ, РУС, ENG | All text changes; Kazakh letters ә ғ қ ң ө ұ ү і correct; photo and fonts load; no 404 in DevTools → Network | AC-18 |
+| MT-03 | Real phone | Open the URL on a phone (Safari or Chrome); open the menu; switch language; fill the form | Fits screen, menu works, email app opens with message | AC-19 |
+| MT-04 | Second browser | Open all pages in Firefox (or Edge/Safari) on a computer | Same layout and behaviour as Chrome | AC-19 |
+| MT-05 | User test with another person | Give a classmate/friend 4 tasks without help: (1) find the school Lyazzat finished, (2) switch the site to Kazakh and open "Plans", (3) find which subjects she is studying now, (4) send a test message | Tasks completed; problems and comments recorded and fixed | AC-20 |
+
+## Defect log
+| ID | Found by | Description | Severity | Fix | Status |
+|---|---|---|---|---|---|
+| DEF-01 | TC-06 | Header overflowed by ~30 px at 320 px width (brand + language switch + "Menu" button) on all pages | Medium | Menu button becomes a 44 px icon button below 480 px (label kept for screen readers); smaller gutters and gaps | Fixed (commit 2) |
+| DEF-02 | Build | `build.py` stopped: page `index` looked for `meta.index.title`, dictionary had `meta.home.*` | Low | Renamed keys to `meta.index.*` | Fixed (before v0.1 commit) |
+| DEF-03 | TC-14 | `.htaccess` was not created because the shell command chain stopped after DEF-02 | Medium | File recreated; test now reads CSP from it | Fixed (commit 2) |
+| DEF-04 | TC-11 (test defect) | axe-core could not be injected — the site's CSP correctly blocks inline scripts | Low | Test context uses `bypass_csp` only for axe injection | Fixed |
+| DEF-05 | TC-11 (test defect) | 10 false "color-contrast" results: text measured while fading in (opacity < 1) | Low | Accessibility test runs with `prefers-reduced-motion: reduce` | Fixed |
+| DEF-06 | TC-10 | Generated `mailto:` link could not be verified automatically | Low | Form stores the generated link in `data-mailto` | Fixed |
+| DEF-07 | TC-12 (test defect) | Skip-link check was timing-dependent (URL read before the hash changed) | Low | Waits for `location.hash === '#main'` | Fixed |
+| DEF-08 | Agentic review #1 | Without JavaScript the form did a GET to `contact.html?name=…&email=…`, sending visitor data to the server (contradicted privacy statement) | High | Form hidden without JS, note with the email address shown instead; TC-13 checks it | Fixed (commit 3) |
+| DEF-09 | Agentic review #2 | Without JavaScript the menu was unreachable on phones | High | `.no-js` CSS shows the menu inline; TC-13 at 390 px | Fixed (commit 3) |
+| DEF-10 | Agentic review #3 | Mobile menu: Tab skipped the opened menu; tapping outside did not close it | Medium | Toggle placed before `<nav>` in the DOM; outside-click handler; TC-07 extended | Fixed (commit 3) |
+| DEF-11 | Agentic review #7 | Long Cyrillic messages produced `mailto:` links > 2000 characters that some email apps cut | Medium | `maxlength` 1000 + length check with a translated error | Fixed (commit 3) |
+| DEF-12 | Agentic review #13 | Unnatural Russian ("Исчисление", "дизайн", photo sentence); KK "негіздері" ≠ "Principles" | Low | Wording corrected in `i18n.js` | Fixed (commit 3) |

@@ -128,12 +128,19 @@
       toggle.setAttribute("aria-expanded", String(!open));
       nav.classList.toggle("is-open", !open);
     });
+    var closeMenu = function () {
+      nav.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    };
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && nav.classList.contains("is-open")) {
-        nav.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
+        closeMenu();
         toggle.focus();
       }
+    });
+    // Tap/click outside the open menu closes it (AC-07).
+    document.addEventListener("click", function (ev) {
+      if (nav.classList.contains("is-open") && !nav.contains(ev.target) && !toggle.contains(ev.target)) closeMenu();
     });
   }
 
@@ -166,6 +173,7 @@
   if (form) {
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     var TO = "l_nurperzentova@kbtu.kz";
+    var MAX_MAILTO = 1900; // some email apps cut longer mailto: links; Cyrillic letters take 6 characters when encoded
 
     var setError = function (field, key) {
       var input = form.elements[field];
@@ -202,10 +210,15 @@
       }
 
       var subject = t(currentLang, "contact.subject") + " — " + name.slice(0, 80);
-      var body = msg.slice(0, 1500) + "\n\n— " + name + " (" + email + ")";
+      var body = msg + "\n\n— " + name + " (" + email + ")";
       var mailto = "mailto:" + TO +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body);
+      if (mailto.length > MAX_MAILTO) {
+        setError("message", "contact.err.long");
+        form.elements.message.focus();
+        return;
+      }
       form.setAttribute("data-mailto", mailto); // kept for automated tests
       status.textContent = t(currentLang, "contact.ok");
       window.location.href = mailto;

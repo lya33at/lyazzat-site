@@ -5,7 +5,7 @@
   "description": "Trilingual (KK/RU/EN) static personal website — KBTU Software Engineering TSIS #01",
   "scripts": {
     "build": "python3 tools/build.py",
-    "test": "python3 tests/test_site.py"
+    "test": "python3 tools/build.py && python3 tests/test_site.py"
   },
   "devDependencies": {
     "axe-core": "^4.10.0"
