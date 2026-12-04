@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:52013",
+  "base": "http://127.0.0.1:56197",
   "browser": "Chrome 158.0.8127.88",
   "results": [
     {
@@ -105,7 +105,7 @@
       "title": "Performance: page weight and load time",
       "req": "NFR-02, AC-15",
       "result": "PASS",
-      "evidence": "heaviest page ≈ 277 KB (< 600 KB); DOMContentLoaded < 2 s locally"
+      "evidence": "heaviest page ≈ 347 KB (< 600 KB); DOMContentLoaded < 2 s locally"
     },
     {
       "id": "TC-16",

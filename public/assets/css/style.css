@@ -219,7 +219,7 @@ main { display: block; padding-bottom: 4rem; }
 
 .portrait { position: relative; justify-self: center; width: min(100%, 380px); }
 .portrait img {
-  width: 100%; aspect-ratio: 4 / 5; object-fit: cover;
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
   border-radius: 999px 999px var(--radius) var(--radius);
   box-shadow: var(--shadow);
 }

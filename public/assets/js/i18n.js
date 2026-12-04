@@ -185,7 +185,7 @@ window.I18N = {
     "privacy.2": "Сайт тек таңдаған тіліңізді браузеріңізде (localStorage) сақтайды.",
     "privacy.3": "Байланыс формасы деректерді ешқандай серверге жібермейді.",
     "privacy.4": "Мен тек жариялауға келісетін ақпаратты ғана көрсетемін: телефон, мекенжай, бағалар және құжаттар жарияланбайды.",
-    "privacy.5": "Фотосурет менікі және өз келісіміммен жарияланған; басқа адамдар суреттен қиып алынған.",
+    "privacy.5": "Фотосурет менікі және өз келісіміммен жарияланған; артқы фондағы адамдар алыста және танылмайды.",
 
     "404.title": "Бет табылмады",
     "404.text": "Сілтеме ескірген немесе қате терілген болуы мүмкін.",
@@ -368,7 +368,7 @@ window.I18N = {
     "privacy.2": "Сайт сохраняет в вашем браузере (localStorage) только выбранный язык.",
     "privacy.3": "Форма связи не передаёт данные ни на какой сервер.",
     "privacy.4": "Я публикую только ту информацию, которой готова делиться: без телефона, адреса, оценок и документов.",
-    "privacy.5": "Фотография моя и опубликована с моего согласия; других людей я убрала из кадра.",
+    "privacy.5": "Фотография моя и опубликована с моего согласия; люди на заднем плане далеко и их нельзя узнать.",
 
     "404.title": "Страница не найдена",
     "404.text": "Возможно, ссылка устарела или адрес набран с ошибкой.",
@@ -551,7 +551,7 @@ window.I18N = {
     "privacy.2": "The only thing saved in your browser (localStorage) is your language choice.",
     "privacy.3": "The contact form does not send data to any server.",
     "privacy.4": "I publish only information I am comfortable sharing: no phone number, address, grades or documents.",
-    "privacy.5": "The photo is my own and is published with my consent; other people were cropped out of it.",
+    "privacy.5": "The photo is my own and is published with my consent; people in the background are far away and cannot be identified.",
 
     "404.title": "Page not found",
     "404.text": "The link may be out of date or the address may contain a typo.",

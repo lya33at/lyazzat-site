@@ -8,5 +8,5 @@
 | Playwright for Python | installed via pip | `tests/` only (not deployed) | https://playwright.dev | Apache-2.0 |
 | Mermaid CLI | — | rendering `docs/diagrams/*.mmd` to SVG (not deployed) | https://github.com/mermaid-js/mermaid-cli | MIT |
 
-Own assets: `assets/img/lyazzat.jpg` (photo owned by Lyazzat Nurperzentova, cropped to remove other people, metadata removed);
+Own assets: `assets/img/lyazzat.jpg` (photo owned by Lyazzat Nurperzentova, cropped to the owner so no other person is identifiable, saved without metadata);
 `assets/img/favicon.svg` (created for this project). No icons, images or code snippets were copied from other websites.

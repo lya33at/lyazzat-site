@@ -4,7 +4,7 @@
 | Section / page | Content item | KK | RU | EN | Source | Owner |
 |---|---|---|---|---|---|---|
 | Home | Name, introduction, quick facts | ✔ | ✔ | ✔ | Student's own answers (AI exchange 4) | Lyazzat |
-| Home | Portrait photo `lyazzat.jpg` | alt ✔ | alt ✔ | alt ✔ | Student's own photo (sent by her); cropped so other concert visitors are not visible; EXIF metadata removed | Lyazzat |
+| Home | Portrait photo `lyazzat.jpg` | alt ✔ | alt ✔ | alt ✔ | Student's own photo (sent by her, replaced on 4 Dec at her request with a wider shot at a concert); cropped to her; the crowd in the background is distant and not identifiable; any metadata stripped on export | Lyazzat |
 | Education | KBTU, programme, school, faculty, year | ✔ | ✔ | ✔ | Student's answers + official KBTU transcript (used as source only, **not published**) | Lyazzat / KBTU |
 | Education | 15 completed subjects with descriptions, 6 current subjects | ✔ | ✔ | ✔ | Course names from transcript; descriptions written for the site and checked against course topics | Lyazzat |
 | Beyond study | Mathematics curator, olympiads, essays, history defences, hobbies | ✔ | ✔ | ✔ | Student's answers | Lyazzat |
@@ -31,7 +31,7 @@ No certificates, icons, logos (including the KBTU logo) or third-party images ar
 | Date of birth, patronymic | Private | **Omitted** |
 | Phone number, home address, personal social media | Private | **Omitted** |
 | Transcript / documents | Private | **Omitted** (not uploaded to hosting or repository) |
-| Other people in the original photo | Private (third parties) | **Omitted** — cropped out; no permission needed because they are not shown |
+| Other people in the photo | Private (third parties) | **Omitted** — photo cropped tightly; only a distant, unidentifiable crowd remains in the background, so no individual is shown |
 | Names of curated students | Private (third parties, minors) | **Omitted** |
 
 ## 3. Privacy and ethical risk assessment
@@ -42,7 +42,7 @@ No certificates, icons, logos (including the KBTU logo) or third-party images ar
 | False claims | AI "improves" the profile with invented projects, internships or skills (e.g. "Python expert", "open to internships"). | Every statement traced to the student's answers or transcript; no projects claimed except this website; skills limited to completed courses. |
 | Bias in generated text | Generated text can be generic, overly self-promotional or stereotyped. | Neutral, factual wording; student reviews KK/RU/EN text. |
 | Account security | Hosting (InfinityFree), GitHub and email accounts could be taken over. | Unique strong passwords, 2FA on GitHub and email, no passwords in repository or submission files. |
-| Third parties in photos | People in the background are identifiable. | Photo cropped to the student only. |
+| Third parties in photos | People in the background could be identifiable. | Photo cropped to the student; only a distant crowd remains, no recognisable faces (checked at full size). |
 
 ## 4. Contact method
 Only the university email is published. The contact form does not store or send data; it opens the visitor's

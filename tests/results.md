@@ -1,6 +1,6 @@
 # Test results
 
-Target: `http://127.0.0.1:52013` · Browser: Chrome 158.0.8127.88
+Target: `http://127.0.0.1:56197` · Browser: Chrome 158.0.8127.88
 
 | ID | Test | Requirement | Result | Evidence |
 |---|---|---|---|---|
@@ -18,5 +18,5 @@ Target: `http://127.0.0.1:52013` · Browser: Chrome 158.0.8127.88
 | TC-12 | Accessibility: one h1, alt text, labels, skip link, keyboard focus | NFR-03, AC-12 | PASS | single h1 per page, all images have alt, all inputs labelled, skip link is first Tab stop |
 | TC-13 | Graceful failure: site readable with JavaScript disabled; 404 page | NFR-05, AC-13 | PASS | English fallback and mobile menu work without JS, form hidden (no data to server); nested 404 URL shows styled 404 page; works with storage blocked |
 | TC-14 | Privacy & security: no third-party requests, no console errors under CSP | NFR-04, NFR-06, AC-14 | PASS | only first-party requests; 0 cookies; 0 console errors under a strict CSP without unsafe-inline; security headers present |
-| TC-15 | Performance: page weight and load time | NFR-02, AC-15 | PASS | heaviest page ≈ 277 KB (< 600 KB); DOMContentLoaded < 2 s locally |
+| TC-15 | Performance: page weight and load time | NFR-02, AC-15 | PASS | heaviest page ≈ 347 KB (< 600 KB); DOMContentLoaded < 2 s locally |
 | TC-16 | Repository hygiene: no secrets, placeholders or unused files in public/ | NFR-06, NFR-08, AC-16 | PASS | no secrets/placeholder text; every asset referenced; public/ matches build output; no inline styles or scripts |
