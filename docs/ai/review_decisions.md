@@ -4,9 +4,9 @@ Every finding was checked by reading the code and, where possible, reproducing i
 
 | # | Finding | Verified? | Decision | Evidence / reason |
 |---|---|---|---|---|
-| 1 | No-JS form sends data via GET | Yes — reproduced: with JS off, submit navigated to `contact.html?name=…` | **Accepted** | Form hidden without JS + note with email (DEF-08); TC-13 now checks it |
-| 2 | No-JS menu unreachable on phones | Yes — screenshot at 390 px without JS had no menu | **Accepted** | `.no-js` styles show the menu inline (DEF-09); TC-13 at 390 px |
-| 3 | Focus order / tap outside | Yes — Tab after opening went to page content | **Accepted** | Toggle moved before `<nav>`; outside-click closes (DEF-10); TC-07 extended |
+| 1 | No-JS form sends data via GET | Yes — form had no `action`/`method`, so the browser default is a GET to the same URL with the fields in the query string | **Accepted** | Form hidden without JS + note with email (DEF-08); TC-13 now checks it |
+| 2 | No-JS menu unreachable on phones | Yes — `.site-nav { display:none }` below 880 px with only a JS class to show it | **Accepted** | `.no-js` styles show the menu inline (DEF-09); TC-13 at 390 px |
+| 3 | Focus order / tap outside | Yes — `<nav>` came before the toggle in the DOM; no outside-click handler existed | **Accepted** | Toggle moved before `<nav>`; outside-click closes (DEF-10); TC-07 extended |
 | 4 | README / AGENTS.md / THIRD_PARTY.md missing | Partly — the three files were written while the review ran, so they exist; the OFL licence text was really missing | **Accepted in part** | Added `assets/fonts/OFL-Inter.txt` and `OFL-CormorantGaramond.txt` |
 | 5 | Tests weaker than reported | Yes — `or True`, `content-length` = 0 on chunked responses, no body-text check | **Accepted** | All five sub-points fixed; TC-05 now checks that the Cyrillic-ext font files were loaded |
 | 6 | Add HSTS with `max-age=31536000` | Yes, header was missing | **Corrected** | Added HSTS, but with `max-age=86400` (1 day), not 1 year: InfinityFree's free certificate must be renewed and a lapse with a 1-year HSTS would lock visitors out of the site for a year. Test server now sends all `.htaccess` headers; deployed check (MT-01 / `BASE_URL`) asserts HSTS |
