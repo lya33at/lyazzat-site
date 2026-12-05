@@ -284,7 +284,7 @@ def t_form_submit(ctx, base):
     page.fill("#name", "Test <b>User</b>")
     page.fill("#email", "tester@example.com")
     page.fill("#message", "Hello Lyazzat, this is a test & check?")
-    page.click("#contact-form button[type=submit]")
+    page.click('#contact-form button[value="mailto"]')
     page.wait_for_timeout(300)
     status = page.inner_text("#form-status")
     assert "email app" in status, status
