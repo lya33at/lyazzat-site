@@ -13,6 +13,8 @@ Only change what the task asks. Requirements live in `docs/requirements.md` (FR-
 - No frameworks or build tools beyond `tools/build.py`; the owner must be able to explain every line.
 
 ## Conventions
+- Personal lists (books, dramas, songs) live only in `public/assets/js/data.js`; keep its body valid JSON and every title in kk/ru/en (songs keep original titles). Never add covers, lyrics or audio.
+- In `features.js` all feature variables share one function scope — prefix them (`sqlInput`, not `input`) to avoid `var` collisions (see DEF-19).
 - All visible text goes in `public/assets/js/i18n.js` under the same key in `kk`, `ru` and `en`.
   Keys are `section.item` (e.g. `edu.s.db.d`); keys ending in `_html` may contain inline markup.
 - Pages are edited in `src/pages/*.html`; shared header/footer in `src/partials/`. Never edit `public/*.html` by hand.
@@ -25,7 +27,7 @@ Only change what the task asks. Requirements live in `docs/requirements.md` (FR-
 ## Commands
 ```bash
 python3 tools/build.py          # build public/*.html
-python3 tests/test_site.py      # must print 20/20 passed before committing
+python3 tests/test_site.py      # must print 23/23 passed before committing
 ```
 
 ## Acceptance criteria

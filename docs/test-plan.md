@@ -1,7 +1,7 @@
 # Test plan (T6)
 
 ## Automated tests — `python3 tests/test_site.py`
-20 tests (TC-01…TC-20) run in headless Chrome via Playwright, with axe-core for accessibility.
+23 tests (TC-01…TC-23) run in headless Chrome via Playwright, with axe-core for accessibility.
 The local test server sends the same Content-Security-Policy as `public/.htaccess`.
 Results: `tests/results.md` / `tests/results.json`. The same suite runs against the live site with
 `BASE_URL=https://<subdomain> python3 tests/test_site.py`.
@@ -36,3 +36,8 @@ Results: `tests/results.md` / `tests/results.json`. The same suite runs against 
 | DEF-16 | Visual check (iteration 3) | Empty toast pill was visible at the bottom edge of the screen | Low | Toast hidden with `visibility` until shown | Fixed (commit 6) |
 | DEF-17 | TC-16 (test defect) | Hygiene check flagged the legitimate HTML `placeholder` attribute as placeholder text | Low | Check limited to visible text in HTML | Fixed |
 | DEF-18 | TC-20 (test defect) | `wait_for_function` with an expression string is blocked by the site's CSP (`unsafe-eval`) | Low | Tests use function syntax `() => …` | Fixed |
+| DEF-19 | TC-18 (iteration 4) | Command palette stopped working: the new SQL code declared `var input` / `render` in the same function scope, overwriting the palette's variables (JavaScript `var` hoisting) | High | SQL variables renamed (`sqlInput`, `sqlRender`, …) | Fixed (commit 9) |
+| DEF-20 | TC-11 / TC-17 (iteration 4) | White titles on 4 book-spine colours had contrast 2.7–4.4 : 1 | Medium | Darker spine colours (≥ 4.5 : 1) | Fixed (commit 9) |
+| DEF-21 | Visual check (iteration 4) | "Almaty / KBTU" label overlapped the route line on the map | Low | Label moved to the right of the pin | Fixed (commit 9) |
+| DEF-22 | Visual check (iteration 4) | Taller interactive terminal stretched the counter cards | Low | Terminal spans the full bento width; counters in a row below | Fixed (commit 9) |
+| DEF-23 | TC-23 (test defect) | Fixed waits were shorter than the signature (3.9 s) and theme-reveal animations | Low | Tests wait for the final state with `wait_for_function` | Fixed |

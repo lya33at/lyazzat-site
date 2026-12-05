@@ -10,6 +10,9 @@
 | Beyond study | Mathematics curator, olympiads, essays, history defences, hobbies | ✔ | ✔ | ✔ | Student's answers | Lyazzat |
 | Plans & skills | Data-analyst goal, roadmap, skills | ✔ | ✔ | ✔ | Student's answers; skills limited to completed courses | Lyazzat |
 | Contact | University email, form labels, 4 validation messages, privacy statement | ✔ | ✔ | ✔ | Student's answers | Lyazzat |
+| Beyond study / SQL | 13 books (title, author), 11 Korean dramas (title, year), 18 songs (title, artist) | ✔ | ✔ | ✔ | Lists sent by Lyazzat (AI exchange 9); drama years checked online; Kazakh/English book & drama titles translated (official English titles used); explicit-tagged and Russian/Kazakh-language songs left out at her request | Lyazzat (lists); titles belong to their authors — no covers, lyrics or audio used |
+| Education | Map of Kazakhstan, route Aktobe → Almaty | ✔ | ✔ | ✔ | Natural Earth outline (public domain); straight-line distance computed (≈ 1 690 km) | Public domain |
+| Home | Signature "Lyazzat" | — | — | — | Great Vibes font (OFL-1.1) converted to an SVG path | Lyazzat / OFL font |
 | All pages | Menu, buttons, footer, page titles, meta descriptions, 404 text | ✔ | ✔ | ✔ | Written for the site | Lyazzat |
 | All pages | Fonts Inter, Cormorant Garamond | — | — | — | Fontsource (OFL-1.1) | Third party, see THIRD_PARTY.md |
 | All pages | Favicon "L" | — | — | — | Created for the project (SVG) | Lyazzat |

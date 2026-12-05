@@ -10,7 +10,8 @@ Browser ──HTTPS──> InfinityFree Apache (.htaccess: HTTPS redirect, CSP, 
                           ├─ assets/js/i18n.js   (content: kk / ru / en dictionary)
                           ├─ assets/js/theme.js  (theme before first paint)
                           ├─ assets/js/main.js   (core: languages, menu, form)
-                          ├─ assets/js/features.js (v2 interactive features)
+                          ├─ assets/js/data.js   (Lyazzat's books, dramas, songs — JSON body)
+                          ├─ assets/js/features.js (interactive features)
                           ├─ assets/css/style.css(presentation)
                           └─ assets/fonts, assets/img
 ```
@@ -57,8 +58,13 @@ footer link to the privacy statement. Unknown URLs go to `404.html` (Apache `Err
 | DD-6 | **Dark theme with CSS custom properties + `data-theme` set by a tiny blocking script in `<head>`** | `prefers-color-scheme` media query only; separate dark stylesheet | One set of components, two token sets; the user can override the system; no flash of the wrong theme; works under CSP (external file, no inline script) | One extra small request in `<head>` that blocks rendering for < 1 ms |
 | DD-7 | **Interactive features in a separate `features.js`, progressive enhancement** | Put everything in `main.js`; a UI library (GSAP, Chart.js) | Core content and navigation never depend on the effects; each feature is isolated and testable; no third-party code (privacy, CSP, explainability); the donut chart is ~40 lines of SVG code | More hand-written code than with a library; effects must be re-checked for reduced motion and no-JS (TC-13, TC-20) |
 
+| DD-8 | **Personal lists in `data.js` (JSON body), rendered into HTML at build time and re-labelled by JS** | Hard-code lists in HTML; load JSON with `fetch` | One source for shelf, cards, playlist and SQL tables; English lists readable without JS; `fetch` would fail when opening files locally and adds a request | Build step must run after editing data (TC-16 checks `public/` is up to date) |
+| DD-9 | **Own mini SQL interpreter (regex grammar, read-only)** instead of a real database (sql.js/SQLite WASM) | sql.js (≈1 MB WASM), server-side database | Tiny (~80 lines), safe (only SELECT/SHOW/HELP on in-memory data, output via `textContent`), works on free static hosting and under the CSP | Supports a subset of SQL only (no JOIN/GROUP BY) — documented in HELP |
+
 ## 7. Reuse and licences
-Reused: Inter and Cormorant Garamond fonts (OFL-1.1). Dev-only: axe-core (MPL-2.0), Playwright (Apache-2.0),
+Reused: Inter and Cormorant Garamond fonts (OFL-1.1); Kazakhstan outline from Natural Earth (public domain) via
+the `world-atlas` package (ISC), simplified to one SVG path at build time; the signature is the word "Lyazzat"
+set in Great Vibes (OFL-1.1) and converted to an SVG path. Dev-only: axe-core (MPL-2.0), Playwright (Apache-2.0),
 Mermaid CLI (MIT). No copied code, templates or images. Details: `THIRD_PARTY.md`.
 
 ## 8. Visual design (v2, after teacher feedback)

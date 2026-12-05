@@ -1,7 +1,7 @@
 # Requirements baseline (T1)
 
 Project: trilingual personal website of Lyazzat Nurperzentova — KBTU, Software Engineering, TSIS #01.
-Version: 1.1 · Baseline date: 2026-12-04 · Updated 2026-12-05 after teacher feedback (iteration 3: FR-11…FR-14)
+Version: 1.1 · Baseline date: 2026-12-04 · Updated 2026-12-05 after teacher feedback (iteration 3: FR-11…FR-14; iteration 4: FR-15…FR-17)
 
 ## 1. Target audience
 | Audience | What they need |
@@ -52,6 +52,9 @@ Version: 1.1 · Baseline date: 2026-12-04 · Updated 2026-12-05 after teacher fe
 | FR-11 | Visitors can switch between a light and a dark theme; the system preference is used by default and the choice is remembered. | Must (it. 3) |
 | FR-12 | A command palette (Ctrl+K / ⌘K or the Search button) lets visitors search pages and run actions (theme, language, copy email) with the keyboard. | Should (it. 3) |
 | FR-13 | The Education page visualises completed courses by area in a chart and lets visitors filter subjects by area. | Must (it. 3) |
+| FR-15 | The Home terminal is a live SQL playground: visitors run example or typed read-only queries (SHOW TABLES, SELECT … WHERE/LIKE/ORDER BY/LIMIT, COUNT) on tables about Lyazzat and see results or translated errors. | Must (it. 4) |
+| FR-16 | "Beyond study" shows Lyazzat's real bookshelf (13 books), favourite dramas (11 flip cards) and a playlist (18 songs, titles only, no audio) in all three languages. | Must (it. 4) |
+| FR-17 | Education shows an animated map route from Aktobe (School No. 56) to Almaty (KBTU); the portrait carries an animated signature; the theme switch uses a circular reveal. | Should (it. 4) |
 | FR-14 | The Home page presents key facts interactively: an animated SQL "query about me", animated counters and hobby tiles; the Contact page has a copy-email button and a character counter. | Must (it. 3) |
 
 ## 7. Non-functional requirements
@@ -113,6 +116,13 @@ Version: 1.1 · Baseline date: 2026-12-04 · Updated 2026-12-05 after teacher fe
 - AC-23 Given the Education page, When it loads, Then a chart shows 22 completed courses by area and filter buttons show only the chosen area with an announced count. → TC-19
 - AC-24 Given the Home page, When I scroll to "At a glance", Then the SQL query types itself and shows its result, counters count up, and with reduced motion everything is shown immediately. → TC-20
 
+**US-12** As a curious visitor, I want to explore Lyazzat's data myself so that I get to know her in an interactive way.
+- AC-25 Given the Home terminal, When I run a query (chip or typed), Then the correct rows appear, invalid or non-SELECT queries show a translated error, and typed HTML is shown as plain text. → TC-21
+
+**US-13** As a visitor interested in her personality, I want to see her books, dramas and music so that the site feels personal.
+- AC-26 Given "Beyond study", When I focus a book, flip a drama card or use the playlist controls with the keyboard, Then title/author, year and current song update, in the selected language. → TC-22
+- AC-27 Given Education and Home, When they load, Then the map route draws and the signature writes itself; with reduced motion or without JavaScript the final state is shown. → TC-23
+
 ## 9. Prioritised backlog
 | # | Item | Links | Priority | Iteration |
 |---|---|---|---|---|
@@ -132,4 +142,6 @@ Version: 1.1 · Baseline date: 2026-12-04 · Updated 2026-12-05 after teacher fe
 | 14 | Courses chart + subject filter | FR-13 | Must | 3 |
 | 15 | SQL terminal, counters, copy email | FR-14 | Must | 3 |
 | 16 | Tests TC-17…TC-20 | AC-21…AC-24 | Must | 3 |
-| 17 | Portfolio of data-analysis projects page | — | Could | backlog (future) |
+| 17 | Creative ideas chosen by Lyazzat (1, 3, 5–8, 10, 11): SQL playground, map, signature, bookshelf, dramas, playlist, circular theme reveal, magnetic buttons | FR-15…FR-17 | Must | 4 |
+| 18 | Tests TC-21…TC-23 | AC-25…AC-27 | Must | 4 |
+| 19 | Portfolio of data-analysis projects page | — | Could | backlog (future) |

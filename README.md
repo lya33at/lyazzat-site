@@ -11,8 +11,8 @@ Trilingual (Kazakh / Russian / English) static personal website, built as
 | Page | File | Content |
 |---|---|---|
 | Home | `index.html` | Animated intro, photo, SQL "query about me", counters, hobbies |
-| Education | `education.html` | KBTU, School No. 56 (Aktobe), donut chart of courses by area, filterable subjects |
-| Beyond study | `activities.html` | Work as mathematics curator, achievements, hobbies |
+| Education | `education.html` | KBTU, School No. 56 (Aktobe), map route Aktobe → Almaty, donut chart of courses by area, filterable subjects |
+| Beyond study | `activities.html` | Curator work, achievements, bookshelf, drama cards, playlist, hobbies |
 | Plans & skills | `plans.html` | Data-analyst career goal, roadmap, skills, this project |
 | Contact | `contact.html` | Email, validated contact form (opens email app), privacy statement |
 | 404 | `404.html` | Friendly error page |
@@ -27,14 +27,16 @@ public/                 ← deployed to InfinityFree htdocs/
   assets/js/i18n.js     ← ALL text in kk / ru / en (single source of content)
   assets/js/theme.js    ← sets light/dark theme before the page is painted
   assets/js/main.js     ← core: language switching, mobile menu, form validation
-  assets/js/features.js ← v2 features: dark mode, SQL terminal, counters, donut chart,
-                          subject filter, command palette (Ctrl+K), copy email, effects
+  assets/js/data.js     ← Lyazzat's books, dramas and songs (JSON after "window.SITE_DATA =")
+  assets/js/features.js ← features: dark mode, SQL terminal, counters, donut chart,
+                          subject filter, command palette (Ctrl+K), copy email, effects,
+                          live SQL playground, bookshelf, drama cards, playlist, map route
   assets/img/           ← photo (cropped, EXIF removed), favicon
   assets/fonts/         ← self-hosted Inter + Cormorant Garamond (OFL-1.1)
 src/partials/           ← shared header (head.html) and footer (foot.html)
 src/pages/              ← page templates with {{key}} placeholders
 tools/build.py          ← assembles public/*.html from src/ + English fallback text
-tests/test_site.py      ← 20 automated tests (Playwright + axe-core)
+tests/test_site.py      ← 23 automated tests (Playwright + axe-core)
 docs/                   ← requirements, design, UML (Mermaid), wireframes, AI evidence
 ```
 
