@@ -40,7 +40,9 @@
               <p class="error" id="message-error" aria-live="polite"></p>
             </div>
             <p class="form-note" data-i18n="contact.note">{{contact.note}}</p>
-            <button class="btn btn-primary" type="submit"><span data-i18n="contact.send">{{contact.send}}</span>
+            <button class="btn btn-primary" type="submit" value="gmail"><span data-i18n="contact.gmail">{{contact.gmail}}</span></button>
+            <button class="btn btn-ghost" type="submit" value="copy" data-i18n="contact.copyMessage">{{contact.copyMessage}}</button>
+            <button class="btn btn-ghost" type="submit" value="mailto"><span data-i18n="contact.send">{{contact.send}}</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
