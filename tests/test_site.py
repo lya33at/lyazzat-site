@@ -559,6 +559,103 @@ def t_widgets(ctx, base):
     return f"query types and result appears; counter reaches 22; reduced motion shows final state and stops animations; copy button: '{toast}'" + (f" (clipboard = {clip})" if clip else "")
 
 
+
+@test("TC-21", "SQL playground: queries, filters, sorting, errors, safe output", "FR-15, NFR-06, AC-25")
+def t_sql(ctx, base):
+    page = ctx.new_page()
+    page.goto(f"{base}/index.html?lang=en")
+    q = lambda sql: page.evaluate("s => window.Site.sql(s)", sql)
+    r = q("SHOW TABLES;")
+    assert "students" in r["message"] and "dramas" in r["message"]
+    r = q("SELECT * FROM dramas ORDER BY year DESC LIMIT 3;")
+    assert [x["year"] for x in r["rows"]] == [2026, 2025, 2024] and r["cols"] == ["title", "year"]
+    assert q("SELECT COUNT(*) FROM books;")["rows"][0]["count"] == 13
+    assert len(q("SELECT name FROM courses WHERE area = 'data';")["rows"]) == 4
+    assert [x["title"] for x in q("SELECT title FROM books WHERE author LIKE '%keyes%';")["rows"]] == ["Flowers for Algernon", "The Minds of Billy Milligan"]
+    assert "does not exist" in q("SELECT * FROM grades;")["error"], "unknown table not reported"
+    assert "does not exist" in q("SELECT gpa FROM students;")["error"]
+    assert "Syntax error" in q("DROP TABLE students;")["error"], "non-SELECT statement accepted"
+    # through the UI: chip, typed query with HTML (must be shown as text), history, language switch
+    page.locator(".terminal").scroll_into_view_if_needed()
+    page.click('[data-query="SELECT COUNT(*) FROM books;"]')
+    assert page.inner_text("[data-sql-out] td") == "13"
+    page.fill("#sql-input", "SELECT * FROM x WHERE name = '<img src=x onerror=alert(1)>';")
+    page.press("#sql-input", "Enter")
+    assert page.locator("[data-sql-out] img").count() == 0, "HTML was injected"
+    page.fill("#sql-input", "SELECT title FROM dramas WHERE year = 2026;")
+    page.press("#sql-input", "Enter")
+    assert page.inner_text("[data-sql-out] td") == "100 Days of Lies"
+    page.click('.lang-switch button[data-lang="ru"]')
+    assert page.inner_text("[data-sql-out] td") == "100 дней лжи", "result not re-translated"
+    page.press("#sql-input", "ArrowUp")
+    assert page.input_value("#sql-input").startswith("SELECT title FROM dramas")
+    return "SHOW TABLES, SELECT with WHERE/LIKE/ORDER BY/LIMIT/COUNT correct; unknown table/column and DROP rejected; typed HTML rendered as text; history and RU re-translation work"
+
+
+@test("TC-22", "Bookshelf, drama cards and playlist: data, keyboard, languages", "FR-16, NFR-03, AC-26")
+def t_shelves(ctx, base):
+    import json as _json
+    data = _json.loads((PUBLIC / "assets/js/data.js").read_text(encoding="utf-8").split("window.SITE_DATA =", 1)[1].strip().rstrip(";"))
+    for kind in ("books", "dramas"):
+        for item in data[kind]:
+            for field in [f for f in ("title", "author") if f in item]:
+                assert all(item[field].get(l, "").strip() for l in LANGS), f"{kind}: missing translation {item}"
+    page = ctx.new_page()
+    page.goto(f"{base}/activities.html?lang=kk")
+    assert page.locator(".book").count() == 13 and page.locator(".drama").count() == 11
+    assert page.locator("[data-track]").count() == len(data["songs"])
+    page.focus(".book[data-book='9']")
+    assert "Элджернонға арналған гүлдер" in page.inner_text("[data-book-detail]")
+    page.click('.lang-switch button[data-lang="en"]')
+    assert "Flowers for Algernon" in page.inner_text("[data-book-detail]") and "Daniel Keyes" in page.inner_text("[data-book-detail]")
+    card = page.locator(".drama[data-drama='1']")
+    card.focus(); page.keyboard.press("Enter")
+    assert card.get_attribute("aria-pressed") == "true"
+    assert page.inner_text(".drama[data-drama='1'] [data-drama-title]") == "Queen of Tears"
+    page.click("[data-player-next]")
+    assert page.inner_text("[data-np-title]") == data["songs"][1]["title"]
+    assert page.get_attribute("[data-track='1']", "aria-current") == "true"
+    page.click("[data-player-prev]"); page.click("[data-player-prev]")
+    assert page.inner_text("[data-np-title]") == data["songs"][-1]["title"], "prev does not wrap around"
+    page.click("[data-player-pause]")
+    assert page.get_attribute("[data-player-pause]", "aria-pressed") == "true"
+    assert page.evaluate("getComputedStyle(document.querySelector('.vinyl')).animationPlayState") == "paused"
+    page.click("[data-track='5']")
+    assert page.inner_text("[data-np-title]") == data["songs"][5]["title"]
+    assert "6 of" in page.inner_text("[data-np-count]")
+    return "13 books, 11 dramas, all titles in kk/ru/en; spine focus shows title+author and re-translates; card flips with Enter; next/prev wrap, pause, track select work"
+
+
+@test("TC-23", "Map, signature, theme reveal: render, motion and fallbacks", "FR-17, NFR-05, AC-27")
+def t_map_sig(ctx, base):
+    page = ctx.new_page()
+    page.goto(f"{base}/education.html?lang=kk")
+    assert page.locator(".kz-map .kz-land").count() == 1
+    assert page.text_content(".kz-map title") and page.get_attribute(".kz-map", "role") == "img"
+    page.locator(".kz-map").scroll_into_view_if_needed()
+    page.wait_for_function("() => document.querySelector('.kz-map').classList.contains('is-drawn')", timeout=5000)
+    assert [page.text_content(f'.kz-map [data-i18n="{k}"]') for k in ("map.aktobe", "map.almaty")] == ["Ақтөбе", "Алматы"]
+    page.goto(f"{base}/index.html?lang=en")
+    page.wait_for_function("() => getComputedStyle(document.querySelector('.signature path')).fillOpacity === '1'", timeout=7000)
+    page.click(".header-tools [data-theme-toggle]")
+    page.wait_for_function("() => !document.documentElement.classList.contains('theme-vt')", timeout=5000)
+    assert page.get_attribute("html", "data-theme") == "dark"
+    rm = ctx.browser.new_context(reduced_motion="reduce")
+    p2 = rm.new_page()
+    p2.goto(f"{base}/education.html?lang=en")
+    assert p2.evaluate("document.querySelector('.kz-map').classList.contains('is-drawn')")
+    p2.goto(f"{base}/index.html?lang=en")
+    assert p2.evaluate("getComputedStyle(document.querySelector('.signature path')).fillOpacity") == "1"
+    rm.close()
+    nj = ctx.browser.new_context(java_script_enabled=False)
+    p3 = nj.new_page()
+    p3.goto(f"{base}/activities.html")
+    assert p3.locator(".book").count() == 13 and "The Notebook" in p3.inner_text(".shelf")
+    assert "Sweater Weather" in p3.inner_text(".tracklist")
+    nj.close()
+    return "Kazakhstan map with accessible title, route draws on scroll, KK labels; signature completes; theme switch with circular reveal cleans up; reduced motion shows final states; lists readable without JS"
+
+
 # ---------------------------------------------------------------- runner
 
 def main():

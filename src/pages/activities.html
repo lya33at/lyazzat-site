@@ -32,13 +32,59 @@
         </div>
       </section>
 
+      <section class="section" id="books" aria-labelledby="books-title">
+        <div class="section-title reveal"><span class="num">03</span><h2 id="books-title" data-i18n="shelf.title">{{shelf.title}}</h2></div>
+        <p class="lead reveal mb-2" data-i18n="shelf.lead">{{shelf.lead}}</p>
+        <div class="shelf-wrap reveal">
+          <ul class="shelf" aria-label="{{shelf.label}}" data-i18n-attr="aria-label:shelf.label" data-shelf>
+{{#books}}
+          </ul>
+          <div class="shelf-board" aria-hidden="true"></div>
+          <p class="book-detail" id="book-detail" aria-live="polite" data-book-detail><span data-i18n="shelf.hint">{{shelf.hint}}</span></p>
+        </div>
+      </section>
+
+      <section class="section" id="dramas" aria-labelledby="dramas-title">
+        <div class="section-title reveal"><span class="num">04</span><h2 id="dramas-title" data-i18n="dramas.title">{{dramas.title}}</h2></div>
+        <p class="lead reveal mb-2" data-i18n="dramas.lead">{{dramas.lead}}</p>
+        <ul class="dramas" data-dramas>
+{{#dramas}}
+        </ul>
+      </section>
+
+      <section class="section" id="music" aria-labelledby="music-title">
+        <div class="section-title reveal"><span class="num">05</span><h2 id="music-title" data-i18n="music.title">{{music.title}}</h2></div>
+        <p class="lead reveal mb-2" data-i18n="music.lead">{{music.lead}}</p>
+        <div class="player card reveal" data-player>
+          <div class="player-now">
+            <div class="vinyl" aria-hidden="true"><span></span></div>
+            <div class="np">
+              <p class="card-label" data-i18n="music.now">{{music.now}}</p>
+              <p class="np-title" data-np-title>{{#song.title}}</p>
+              <p class="np-artist" data-np-artist>{{#song.artist}}</p>
+              <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="player-controls js-only">
+                <button type="button" class="icon-btn" data-player-prev aria-label="{{music.prev}}" data-i18n-attr="aria-label:music.prev;title:music.prev" title="{{music.prev}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+                <button type="button" class="icon-btn" data-player-pause aria-pressed="false" aria-label="{{music.pause}}" data-i18n-attr="aria-label:music.pause;title:music.pause" title="{{music.pause}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+                <button type="button" class="icon-btn" data-player-shuffle aria-label="{{music.shuffle}}" data-i18n-attr="aria-label:music.shuffle;title:music.shuffle" title="{{music.shuffle}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+                <button type="button" class="icon-btn" data-player-next aria-label="{{music.next}}" data-i18n-attr="aria-label:music.next;title:music.next" title="{{music.next}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+                <span class="np-count" data-np-count>{{#song.count}}</span>
+              </div>
+            </div>
+          </div>
+          <ol class="tracklist" aria-label="{{music.list}}" data-i18n-attr="aria-label:music.list">
+{{#songs}}
+          </ol>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="hobby-title">
-        <div class="section-title reveal"><span class="num">03</span><h2 id="hobby-title" data-i18n="act.hobby">{{act.hobby}}</h2></div>
+        <div class="section-title reveal"><span class="num">06</span><h2 id="hobby-title" data-i18n="act.hobby">{{act.hobby}}</h2></div>
         <div class="hobbies">
-          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h13"/></svg></div><h3 data-i18n="act.h1.title">{{act.h1.title}}</h3><p data-i18n="act.h1.text">{{act.h1.text}}</p></article>
-          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><h3 data-i18n="act.h2.title">{{act.h2.title}}</h3><p data-i18n="act.h2.text">{{act.h2.text}}</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h13"/></svg></div><h3 data-i18n="act.h1.title">{{act.h1.title}}</h3><p data-i18n="act.h1.text">{{act.h1.text}}</p><p class="mt-link"><a href="#books" data-i18n="act.books.link">{{act.books.link}}</a> →</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><h3 data-i18n="act.h2.title">{{act.h2.title}}</h3><p data-i18n="act.h2.text">{{act.h2.text}}</p><p class="mt-link"><a href="#dramas" data-i18n="act.dramas.link">{{act.dramas.link}}</a> →</p></article>
           <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="4" r="2"/><path d="m9 22 2-7 3 3v4M7 12l3-4 4 2 3 3M10 8l-1 6"/></svg></div><h3 data-i18n="act.h3.title">{{act.h3.title}}</h3><p data-i18n="act.h3.text">{{act.h3.text}}</p></article>
-          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3 data-i18n="act.h4.title">{{act.h4.title}}</h3><p data-i18n="act.h4.text">{{act.h4.text}}</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3 data-i18n="act.h4.title">{{act.h4.title}}</h3><p data-i18n="act.h4.text">{{act.h4.text}}</p><p class="mt-link"><a href="#music" data-i18n="act.music.link">{{act.music.link}}</a> →</p></article>
         </div>
       </section>
     </div>

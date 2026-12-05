@@ -18,6 +18,7 @@
           <div class="portrait-frame">
             <img src="assets/img/lyazzat.jpg" width="760" height="950" alt="{{home.photo.alt}}" data-i18n-attr="alt:home.photo.alt" fetchpriority="high">
           </div>
+          {{> signature}}
           <figcaption data-i18n="home.photo.caption">{{home.photo.caption}}</figcaption>
           <span class="chip-float chip-1" aria-hidden="true"><b>SQL</b> SELECT *</span>
           <span class="chip-float chip-2" aria-hidden="true">ҚАЗ · РУС · ENG</span>
@@ -57,6 +58,25 @@
                   <tbody><tr><td data-i18n="term.name">{{term.name}}</td><td data-i18n="term.programme">{{term.programme}}</td><td>3</td><td data-i18n="term.goal">{{term.goal}}</td></tr></tbody>
                 </table>
               </div>
+              <div class="sql js-only" data-sql>
+                <p class="sql-intro" data-i18n="sql.intro">{{sql.intro}}</p>
+                <div class="sql-chips">
+                  <button type="button" data-query="SHOW TABLES;">SHOW TABLES;</button>
+                  <button type="button" data-query="SELECT * FROM dramas ORDER BY year DESC LIMIT 5;">SELECT * FROM dramas ORDER BY year DESC LIMIT 5;</button>
+                  <button type="button" data-query="SELECT name FROM courses WHERE area = 'data';">SELECT name FROM courses WHERE area = 'data';</button>
+                  <button type="button" data-query="SELECT COUNT(*) FROM books;">SELECT COUNT(*) FROM books;</button>
+                  <button type="button" data-query="SELECT title, artist FROM songs LIMIT 4;">SELECT title, artist FROM songs LIMIT 4;</button>
+                </div>
+                <form class="sql-form" data-sql-form>
+                  <label class="sr-only" for="sql-input" data-i18n="sql.label">{{sql.label}}</label>
+                  <span class="p" aria-hidden="true">lyazzat=#</span>
+                  <input id="sql-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300"
+                         placeholder="{{sql.placeholder}}" data-i18n-attr="placeholder:sql.placeholder">
+                  <button type="submit" class="sql-run" data-i18n="sql.run">{{sql.run}}</button>
+                </form>
+                <div class="sql-out" data-sql-out aria-live="polite"></div>
+                <p class="sql-tip" data-i18n="sql.history">{{sql.history}}</p>
+              </div>
             </div>
           </article>
           <div class="card b-stat reveal"><p class="stat-num" data-count="22">22</p><p class="stat-label" data-i18n="home.stat1">{{home.stat1}}</p></div>
@@ -79,10 +99,10 @@
           <blockquote class="quote reveal"><p data-i18n="home.quote">{{home.quote}}</p></blockquote>
         </div>
         <div class="hobbies">
-          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h13"/></svg></div><h3 data-i18n="act.h1.title">{{act.h1.title}}</h3><p data-i18n="act.h1.text">{{act.h1.text}}</p></article>
-          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><h3 data-i18n="act.h2.title">{{act.h2.title}}</h3><p data-i18n="act.h2.text">{{act.h2.text}}</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h13"/></svg></div><h3 data-i18n="act.h1.title">{{act.h1.title}}</h3><p data-i18n="act.h1.text">{{act.h1.text}}</p><p class="mt-link"><a href="activities.html#books" data-internal data-i18n="act.books.link">{{act.books.link}}</a> →</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><h3 data-i18n="act.h2.title">{{act.h2.title}}</h3><p data-i18n="act.h2.text">{{act.h2.text}}</p><p class="mt-link"><a href="activities.html#dramas" data-internal data-i18n="act.dramas.link">{{act.dramas.link}}</a> →</p></article>
           <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="4" r="2"/><path d="m9 22 2-7 3 3v4M7 12l3-4 4 2 3 3M10 8l-1 6"/></svg></div><h3 data-i18n="act.h3.title">{{act.h3.title}}</h3><p data-i18n="act.h3.text">{{act.h3.text}}</p></article>
-          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3 data-i18n="act.h4.title">{{act.h4.title}}</h3><p data-i18n="act.h4.text">{{act.h4.text}}</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3 data-i18n="act.h4.title">{{act.h4.title}}</h3><p data-i18n="act.h4.text">{{act.h4.text}}</p><p class="mt-link"><a href="activities.html#music" data-internal data-i18n="act.music.link">{{act.music.link}}</a> →</p></article>
         </div>
       </div>
     </section>

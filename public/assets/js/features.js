@@ -41,12 +41,27 @@
     $$("[data-theme-toggle]").forEach(function (b) { b.setAttribute("aria-pressed", String(dark)); });
     if (themeMeta) themeMeta.setAttribute("content", dark ? "#15100e" : "#f7f2eb");
   }
-  function toggleTheme() {
+  function toggleTheme(ev) {
     var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { window.localStorage.setItem("site-theme", next); } catch (e) { /* storage blocked */ }
-    syncThemeUI();
+    var apply = function () {
+      root.setAttribute("data-theme", next);
+      try { window.localStorage.setItem("site-theme", next); } catch (e) { /* storage blocked */ }
+      syncThemeUI();
+    };
     toast(T(next === "dark" ? "toast.dark" : "toast.light"));
+    // Circular "ink" reveal from the button (View Transitions API); plain switch where unsupported
+    if (!document.startViewTransition || reduceMotion) { apply(); return; }
+    var btn = ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect ? ev.currentTarget.getBoundingClientRect() : null;
+    var x = btn ? btn.left + btn.width / 2 : window.innerWidth / 2;
+    var y = btn ? btn.top + btn.height / 2 : window.innerHeight / 2;
+    var r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    root.classList.add("theme-vt");
+    var vt = document.startViewTransition(apply);
+    vt.ready.then(function () {
+      root.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + r + "px at " + x + "px " + y + "px)"] },
+        { duration: 650, easing: "cubic-bezier(.2,.7,.2,1)", pseudoElement: "::view-transition-new(root)" });
+    }).catch(function () { /* transition skipped */ });
+    vt.finished.then(function () { root.classList.remove("theme-vt"); }, function () { root.classList.remove("theme-vt"); });
   }
   $$("[data-theme-toggle]").forEach(function (b) { b.addEventListener("click", toggleTheme); });
   syncThemeUI();
@@ -364,9 +379,238 @@
     });
   }
 
+
+  /* ---------- 13. Magnetic buttons ---------- */
+  if (finePointer && !reduceMotion) {
+    $$(".btn, .icon-btn").forEach(function (el) {
+      el.addEventListener("pointermove", function (ev) {
+        var r = el.getBoundingClientRect();
+        var dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
+        el.style.translate = (dx * 0.22).toFixed(1) + "px " + (dy * 0.3).toFixed(1) + "px";
+      });
+      el.addEventListener("pointerleave", function () { el.style.translate = ""; });
+    });
+  }
+
+  /* ---------- 14. Map: draw the route Aktobe → Almaty when visible ---------- */
+  var map = $(".kz-map");
+  if (map) {
+    if (reduceMotion) map.classList.add("is-drawn");
+    else onVisible(map, function () { map.classList.add("is-drawn"); }, 0.45);
+  }
+
+  /* ---------- Data helpers (books, dramas, songs come from data.js) ---------- */
+  var DATA = window.SITE_DATA || { books: [], dramas: [], songs: [] };
+  var L = function () { return window.Site ? window.Site.lang() : "en"; };
+  var fmt = function (key, vars) {
+    return T(key).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
+  };
+
+  /* ---------- 15. Bookshelf ---------- */
+  var shelf = $("[data-shelf]");
+  var detail = $("[data-book-detail]");
+  var activeBook = -1;
+  function showBook(i) {
+    activeBook = i;
+    $$(".book", shelf).forEach(function (b) { b.classList.toggle("is-active", +b.getAttribute("data-book") === i); });
+    var book = DATA.books[i];
+    detail.textContent = "";
+    var strong = document.createElement("strong");
+    strong.textContent = book.title[L()];
+    var by = document.createElement("span");
+    by.textContent = "— " + book.author[L()];
+    detail.appendChild(strong); detail.appendChild(by);
+  }
+  function labelBooks() {
+    if (!shelf) return;
+    $$(".book", shelf).forEach(function (b) {
+      var book = DATA.books[+b.getAttribute("data-book")];
+      $("[data-book-title]", b).textContent = book.title[L()];
+      b.setAttribute("aria-label", book.title[L()] + " — " + book.author[L()]);
+    });
+    if (activeBook >= 0) showBook(activeBook);
+  }
+  if (shelf && detail) {
+    $$(".book", shelf).forEach(function (b) {
+      var i = +b.getAttribute("data-book");
+      b.addEventListener("click", function () { showBook(i); });
+      b.addEventListener("focus", function () { showBook(i); });
+      b.addEventListener("pointerenter", function () { showBook(i); });
+    });
+    labelBooks();
+  }
+
+  /* ---------- 16. Drama flip cards ---------- */
+  var dramas = $("[data-dramas]");
+  function labelDramas() {
+    if (!dramas) return;
+    $$(".drama", dramas).forEach(function (card) {
+      var d = DATA.dramas[+card.getAttribute("data-drama")];
+      $("[data-drama-title]", card).textContent = d.title[L()];
+      card.setAttribute("title", T("dramas.flip"));
+    });
+  }
+  if (dramas) {
+    $$(".drama", dramas).forEach(function (card) {
+      card.addEventListener("click", function () {
+        card.setAttribute("aria-pressed", String(card.getAttribute("aria-pressed") !== "true"));
+      });
+    });
+    labelDramas();
+  }
+
+  /* ---------- 17. Playlist player (titles only, no audio) ---------- */
+  var player = $("[data-player]");
+  var track = 0;
+  function showTrack(i, animate) {
+    var n = DATA.songs.length;
+    track = (i + n) % n;
+    var song = DATA.songs[track];
+    var t = $("[data-np-title]", player), a = $("[data-np-artist]", player);
+    t.textContent = song.title; a.textContent = song.artist;
+    if (animate && !reduceMotion) [t, a].forEach(function (el) { el.classList.remove("is-new"); void el.offsetWidth; el.classList.add("is-new"); });
+    $$("[data-track]", player).forEach(function (b) {
+      if (+b.getAttribute("data-track") === track) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+    });
+    $("[data-np-count]", player).textContent = fmt("music.count", { i: track + 1, n: n });
+  }
+  if (player && DATA.songs.length) {
+    $(".np", player).setAttribute("aria-live", "polite");
+    $("[data-player-prev]", player).addEventListener("click", function () { showTrack(track - 1, true); });
+    $("[data-player-next]", player).addEventListener("click", function () { showTrack(track + 1, true); });
+    $("[data-player-shuffle]", player).addEventListener("click", function () {
+      var r = track;
+      while (DATA.songs.length > 1 && r === track) r = Math.floor(Math.random() * DATA.songs.length);
+      showTrack(r, true);
+    });
+    var pauseBtn = $("[data-player-pause]", player);
+    pauseBtn.addEventListener("click", function () {
+      var paused = !player.classList.contains("is-paused");
+      player.classList.toggle("is-paused", paused);
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+    });
+    if (reduceMotion) { player.classList.add("is-paused"); pauseBtn.setAttribute("aria-pressed", "true"); }
+    $$("[data-track]", player).forEach(function (b) {
+      b.addEventListener("click", function () { showTrack(+b.getAttribute("data-track"), true); });
+    });
+    showTrack(0, false);
+  }
+
+  /* ---------- 18. Live SQL playground ("ask my database") ---------- */
+  var sqlBox = $("[data-sql]");
+  function sqlTables() {
+    var lang = L();
+    var courseKeys = [["pp","prog"],["ads","prog"],["oop","prog"],["ds","prog"],["arch","prog"],["db","data"],["stat","data"],["calc","data"],["la","data"],["ict","is"],["ea","is"],["web","is"],["lang","lang"],["hum","lang"]];
+    return {
+      students: { cols: ["name", "programme", "year", "goal"], rows: [{ name: T("term.name"), programme: T("term.programme"), year: 3, goal: T("term.goal") }] },
+      courses: { cols: ["name", "area"], rows: courseKeys.map(function (c) { return { name: T("edu.s." + c[0]), area: c[1] }; }) },
+      books: { cols: ["title", "author"], rows: DATA.books.map(function (b) { return { title: b.title[lang], author: b.author[lang] }; }) },
+      dramas: { cols: ["title", "year"], rows: DATA.dramas.map(function (d) { return { title: d.title[lang], year: d.year }; }) },
+      songs: { cols: ["title", "artist"], rows: DATA.songs.map(function (s) { return { title: s.title, artist: s.artist }; }) },
+      hobbies: { cols: ["name"], rows: ["act.h1.title", "act.h2.title", "act.h3.title", "act.h4.title"].map(function (k) { return { name: T(k) }; }) },
+      languages: { cols: ["name"], rows: T("plans.sk8").split(" · ").map(function (n) { return { name: n }; }) }
+    };
+  }
+  var SELECT_RE = /^select\s+(.+?)\s+from\s+([a-z_]+)(?:\s+where\s+([a-z_]+)\s*(=|!=|<>|>=|<=|>|<|like)\s*('[^']*'|"[^"]*"|-?\d+(?:\.\d+)?))?(?:\s+order\s+by\s+([a-z_]+)(?:\s+(asc|desc))?)?(?:\s+limit\s+(\d+))?$/i;
+  function runSQL(query) {
+    var q = query.trim().replace(/;\s*$/, "").replace(/\s+/g, " ");
+    var tables = sqlTables();
+    if (/^help$/i.test(q)) return { message: T("sql.help") };
+    if (/^show tables$/i.test(q)) return { message: fmt("sql.tables", { list: Object.keys(tables).join(", ") }) };
+    var m = SELECT_RE.exec(q);
+    if (!m) return { error: T("sql.err.syntax") };
+    var tname = m[2].toLowerCase(), table = tables[tname];
+    if (!table) return { error: fmt("sql.err.table", { name: m[2] }) };
+    var colErr = function (c) { return { error: fmt("sql.err.column", { name: c, table: tname }) }; };
+    var rows = table.rows.slice();
+    if (m[3]) {
+      var wc = m[3].toLowerCase(); if (table.cols.indexOf(wc) === -1) return colErr(m[3]);
+      var raw = m[5], isStr = /^['"]/.test(raw), val = isStr ? raw.slice(1, -1) : parseFloat(raw), op = m[4].toLowerCase();
+      var likeRe = op === "like" ? new RegExp("^" + String(val).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, ".*").replace(/_/g, ".") + "$", "i") : null;
+      rows = rows.filter(function (r) {
+        var v = r[wc];
+        var a = typeof v === "number" ? v : String(v).toLowerCase(), b = typeof val === "number" ? val : String(val).toLowerCase();
+        switch (op) {
+          case "=": return a == b; // eslint-disable-line eqeqeq
+          case "!=": case "<>": return a != b; // eslint-disable-line eqeqeq
+          case ">": return a > b; case "<": return a < b; case ">=": return a >= b; case "<=": return a <= b;
+          default: return likeRe.test(String(v));
+        }
+      });
+    }
+    if (m[6]) {
+      var oc = m[6].toLowerCase(); if (table.cols.indexOf(oc) === -1) return colErr(m[6]);
+      var dir = m[7] && m[7].toLowerCase() === "desc" ? -1 : 1;
+      rows.sort(function (x, y) {
+        var a = x[oc], b = y[oc];
+        return (typeof a === "number" && typeof b === "number" ? a - b : String(a).localeCompare(String(b), L())) * dir;
+      });
+    }
+    if (m[8]) rows = rows.slice(0, parseInt(m[8], 10));
+    var sel = m[1].trim();
+    if (/^count\(\s*\*\s*\)$/i.test(sel)) return { cols: ["count"], rows: [{ count: rows.length }] };
+    var cols = sel === "*" ? table.cols : sel.split(",").map(function (c) { return c.trim().toLowerCase(); });
+    for (var i = 0; i < cols.length; i++) if (table.cols.indexOf(cols[i]) === -1) return colErr(cols[i]);
+    return { cols: cols, rows: rows };
+  }
+  if (sqlBox) {
+    var sqlForm = $("[data-sql-form]", sqlBox), sqlInput = $("#sql-input", sqlBox), sqlOut = $("[data-sql-out]", sqlBox);
+    var sqlHistory = [], hIndex = 0, lastQuery = null;
+    var sqlRender = function (query) {
+      var res = runSQL(query);
+      sqlOut.textContent = "";
+      var wrap = document.createElement("div");
+      wrap.className = "is-new";
+      var echo = document.createElement("p");
+      echo.className = "sql-echo"; echo.textContent = "lyazzat=# " + query;
+      wrap.appendChild(echo);
+      if (res.error || res.message) {
+        var p = document.createElement("p");
+        p.className = res.error ? "sql-err" : "sql-meta";
+        p.textContent = res.error || res.message;
+        wrap.appendChild(p);
+      } else {
+        var table = document.createElement("table"), thead = document.createElement("thead"), tr = document.createElement("tr");
+        res.cols.forEach(function (c) { var th = document.createElement("th"); th.scope = "col"; th.textContent = c; tr.appendChild(th); });
+        thead.appendChild(tr); table.appendChild(thead);
+        var tbody = document.createElement("tbody");
+        res.rows.forEach(function (r) {
+          var row = document.createElement("tr");
+          res.cols.forEach(function (c) { var td = document.createElement("td"); td.textContent = String(r[c]); row.appendChild(td); });
+          tbody.appendChild(row);
+        });
+        table.appendChild(tbody); wrap.appendChild(table);
+        var meta = document.createElement("p");
+        meta.className = "sql-meta"; meta.textContent = fmt("sql.rows", { n: res.rows.length });
+        wrap.appendChild(meta);
+      }
+      sqlOut.appendChild(wrap);
+      lastQuery = query;
+    };
+    var sqlExec = function (query) {
+      if (!query.trim()) return;
+      sqlRender(query.trim());
+      if (sqlHistory[sqlHistory.length - 1] !== query.trim()) sqlHistory.push(query.trim());
+      hIndex = sqlHistory.length;
+    };
+    sqlForm.addEventListener("submit", function (ev) { ev.preventDefault(); sqlExec(sqlInput.value); sqlInput.value = ""; });
+    sqlInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowUp" && sqlHistory.length) { ev.preventDefault(); hIndex = Math.max(0, hIndex - 1); sqlInput.value = sqlHistory[hIndex]; }
+      if (ev.key === "ArrowDown" && sqlHistory.length) { ev.preventDefault(); hIndex = Math.min(sqlHistory.length, hIndex + 1); sqlInput.value = sqlHistory[hIndex] || ""; }
+    });
+    $$("[data-query]", sqlBox).forEach(function (b) {
+      b.addEventListener("click", function () { sqlExec(b.getAttribute("data-query")); });
+    });
+    window.Site.sql = runSQL; // exposed for automated tests
+    sqlBox.rerender = function () { if (lastQuery) sqlRender(lastQuery); };
+  }
+
   /* ---------- Re-render language-dependent parts after a language switch ---------- */
   document.addEventListener("site:lang", function () {
     splitHeadlines();
+    labelBooks();
+    labelDramas();
+    if (sqlBox && sqlBox.rerender) sqlBox.rerender();
     var pressed = $(".filters button[aria-pressed='true']");
     var status = $("[data-filter-status]");
     if (pressed && status && status.textContent) pressed.click();

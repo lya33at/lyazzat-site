@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:36317",
+  "base": "http://127.0.0.1:52989",
   "browser": "Chrome 158.0.8127.88",
   "results": [
     {
@@ -28,7 +28,7 @@
       "title": "Translation completeness: same keys, no empty or untranslated values",
       "req": "FR-03, NFR-07, AC-04",
       "result": "PASS",
-      "evidence": "216 keys present in kk/ru/en; none empty; all 179 keys used by pages exist"
+      "evidence": "254 keys present in kk/ru/en; none empty; all 209 keys used by pages exist"
     },
     {
       "id": "TC-05",
@@ -56,7 +56,7 @@
       "title": "Links & assets: no broken internal links, images, fonts, scripts",
       "req": "FR-08, NFR-05, AC-08",
       "result": "PASS",
-      "evidence": "53 link checks and all page assets returned 200; mailto links correct"
+      "evidence": "59 link checks and all page assets returned 200; mailto links correct"
     },
     {
       "id": "TC-09",
@@ -105,7 +105,7 @@
       "title": "Performance: page weight and load time",
       "req": "NFR-02, AC-15",
       "result": "PASS",
-      "evidence": "heaviest page ≈ 399 KB (< 600 KB); DOMContentLoaded < 2 s locally"
+      "evidence": "heaviest page ≈ 448 KB (< 600 KB); DOMContentLoaded < 2 s locally"
     },
     {
       "id": "TC-16",
@@ -141,6 +141,27 @@
       "req": "FR-14, NFR-05, AC-24",
       "result": "PASS",
       "evidence": "query types and result appears; counter reaches 22; reduced motion shows final state and stops animations; copy button: 'Email copied to clipboard' (clipboard = l_nurperzentova@kbtu.kz)"
+    },
+    {
+      "id": "TC-21",
+      "title": "SQL playground: queries, filters, sorting, errors, safe output",
+      "req": "FR-15, NFR-06, AC-25",
+      "result": "PASS",
+      "evidence": "SHOW TABLES, SELECT with WHERE/LIKE/ORDER BY/LIMIT/COUNT correct; unknown table/column and DROP rejected; typed HTML rendered as text; history and RU re-translation work"
+    },
+    {
+      "id": "TC-22",
+      "title": "Bookshelf, drama cards and playlist: data, keyboard, languages",
+      "req": "FR-16, NFR-03, AC-26",
+      "result": "PASS",
+      "evidence": "13 books, 11 dramas, all titles in kk/ru/en; spine focus shows title+author and re-translates; card flips with Enter; next/prev wrap, pause, track select work"
+    },
+    {
+      "id": "TC-23",
+      "title": "Map, signature, theme reveal: render, motion and fallbacks",
+      "req": "FR-17, NFR-05, AC-27",
+      "result": "PASS",
+      "evidence": "Kazakhstan map with accessible title, route draws on scroll, KK labels; signature completes; theme switch with circular reveal cleans up; reduced motion shows final states; lists readable without JS"
     }
   ]
 }

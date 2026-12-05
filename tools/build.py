@@ -23,6 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 PUBLIC = ROOT / "public"
 I18N = PUBLIC / "assets" / "js" / "i18n.js"
+DATA = PUBLIC / "assets" / "js" / "data.js"
 
 
 def load_dictionary(lang: str) -> dict:
@@ -42,11 +43,44 @@ def load_dictionary(lang: str) -> dict:
     return entries
 
 
-def render(page: str, en: dict) -> str:
-    head = (SRC / "partials" / "head.html").read_text(encoding="utf-8")
-    foot = (SRC / "partials" / "foot.html").read_text(encoding="utf-8")
+def load_data() -> dict:
+    """Read Lyazzat's lists (books, dramas, songs) from data.js — the part after '=' is plain JSON."""
+    text = DATA.read_text(encoding="utf-8")
+    body = text.split("window.SITE_DATA =", 1)[1].strip().rstrip(";")
+    return json.loads(body)
+
+
+def render_lists(data: dict) -> dict:
+    """English HTML for the bookshelf, drama cards and playlist (JS re-labels them for kk/ru)."""
+    esc = lambda s: html.escape(s, quote=True)
+    books = "\n".join(
+        f'            <li><button type="button" class="book b{i % 7} h{i % 4}" data-book="{i}" aria-describedby="book-detail">'
+        f'<span class="book-title" data-book-title>{esc(b["title"]["en"])}</span></button></li>'
+        for i, b in enumerate(data["books"]))
+    dramas = "\n".join(
+        f'            <li><button type="button" class="drama" data-drama="{i}" aria-pressed="false">'
+        f'<span class="face front"><span class="d-no">{i + 1:02d}</span><span class="d-title" data-drama-title>{esc(d["title"]["en"])}</span>'
+        f'<span class="d-year">{d["year"]}</span></span>'
+        f'<span class="face back"><span class="d-en">{esc(d["title"]["en"])}</span>'
+        f'<span class="d-meta"><span data-i18n="dramas.country">South Korea</span> · {d["year"]}</span></span></button></li>'
+        for i, d in enumerate(data["dramas"]))
+    songs = "\n".join(
+        f'            <li><button type="button" data-track="{i}"{" aria-current=\"true\"" if i == 0 else ""}><span class="t-no">{i + 1:02d}</span>'
+        f'<span class="t-title">{esc(s["title"])}</span><span class="t-artist">{esc(s["artist"])}</span></button></li>'
+        for i, s in enumerate(data["songs"]))
+    first = data["songs"][0]
+    return {"{{#books}}": books, "{{#dramas}}": dramas, "{{#songs}}": songs,
+            "{{#song.title}}": esc(first["title"]), "{{#song.artist}}": esc(first["artist"]),
+            "{{#song.count}}": f"1 / {len(data['songs'])}"}
+
+
+def render(page: str, en: dict, lists: dict | None = None) -> str:
     body = (SRC / "pages" / f"{page}.html").read_text(encoding="utf-8")
-    out = body.replace("{{> head}}", head).replace("{{> foot}}", foot)
+    # insert partials: {{> head}}, {{> foot}}, {{> kzmap}} …
+    out = re.sub(r"\{\{> ([\w-]+)\}\}",
+                 lambda m: (SRC / "partials" / f"{m.group(1)}.html").read_text(encoding="utf-8"), body)
+    for key, value in (lists or render_lists(load_data())).items():
+        out = out.replace(key, value)
     out = out.replace("@page", page)
 
     def fill(match):
@@ -67,9 +101,10 @@ def render(page: str, en: dict) -> str:
 
 def main():
     en = load_dictionary("en")
+    lists = render_lists(load_data())
     for src in sorted((SRC / "pages").glob("*.html")):
         page = src.stem
-        (PUBLIC / f"{page}.html").write_text(render(page, en), encoding="utf-8")
+        (PUBLIC / f"{page}.html").write_text(render(page, en, lists), encoding="utf-8")
         print(f"built public/{page}.html")
 
 
