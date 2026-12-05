@@ -294,7 +294,7 @@ def t_form_submit(ctx, base):
     assert mailto.startswith("mailto:l_nurperzentova@kbtu.kz?subject="), mailto
     assert "%26%20check%3F" in mailto and "%3Cb%3E" in mailto, "special characters not encoded"
     page.fill("#message", "Сәлем! " * 140)
-    page.click("#contact-form button[type=submit]")
+    page.click('#contact-form button[value="mailto"]')
     assert page.get_attribute("#message", "aria-invalid") == "true", "over-long mailto not blocked"
     return "valid input clears errors, shows status, builds an encoded mailto: link; over-long Cyrillic message blocked with an error; no POST/PUT request leaves the browser"
 
