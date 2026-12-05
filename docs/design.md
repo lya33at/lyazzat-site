@@ -8,7 +8,9 @@ Browser ──HTTPS──> InfinityFree Apache (.htaccess: HTTPS redirect, CSP, 
                      └── htdocs/ = public/
                           ├─ 6 HTML pages (generated once by tools/build.py)
                           ├─ assets/js/i18n.js   (content: kk / ru / en dictionary)
-                          ├─ assets/js/main.js   (behaviour)
+                          ├─ assets/js/theme.js  (theme before first paint)
+                          ├─ assets/js/main.js   (core: languages, menu, form)
+                          ├─ assets/js/features.js (v2 interactive features)
                           ├─ assets/css/style.css(presentation)
                           └─ assets/fonts, assets/img
 ```
@@ -18,7 +20,8 @@ There is no server-side code, database or login. All logic runs in the visitor's
 - **Pages:** Home, Education, Beyond study, Plans & skills, Contact, 404 (see `diagrams/sitemap.mmd`).
 - **Shared components:** header (brand, menu, language switcher, mobile menu toggle) and footer (privacy link, email)
   are written once in `src/partials/` and inserted into every page by `tools/build.py`.
-- **Reusable CSS components:** `.card`, `.timeline`, `.subject-list`, `.tags`, `.callout`, `.btn`, `.section-title`.
+- **Reusable CSS components:** `.card` (with mouse spotlight), `.bento`, `.terminal`, `.timeline`, `.roadmap`, `.donut` + `.legend`, `.filters`, `.tags`, `.callout`, `.btn`, `.icon-btn`, `.palette`, `.toast`, `.marquee`, `.section-title`.
+- **JavaScript modules (v2):** `theme.js` (runs in `<head>`, sets `data-theme` before paint), `main.js` (core: i18n, menu, form; exposes a tiny `window.Site` API and fires a `site:lang` event), `features.js` (12 independent features: toast, theme toggle, scroll progress/back-to-top/timeline, staggered reveal, headline split, counters, SQL typer, spotlight + tilt, donut chart, subject filter, copy + counter, command palette).
 - Class/component diagram: `diagrams/components.mmd`; use-case diagram: `diagrams/usecase.mmd`.
 
 ## 3. Navigation
@@ -51,12 +54,20 @@ footer link to the privacy statement. Unknown URLs go to `404.html` (Apache `Err
 | DD-4 | **Self-hosted fonts with Cyrillic-ext subsets** | Google Fonts CDN, system fonts only | Guarantees Kazakh letters (ә ғ қ ң ө ұ ү һ і); no third-party requests (privacy, CSP) | +≈280 KB of font files in the repository (only needed subsets load per page) |
 | DD-5 | **Build step only for the shared header/footer** (`tools/build.py`) | Copy-paste header into 6 files; PHP includes | Menu defined once; output is still plain HTML for any host | Developer must remember to run the build after editing `src/` (documented in README/AGENTS.md) |
 
+| DD-6 | **Dark theme with CSS custom properties + `data-theme` set by a tiny blocking script in `<head>`** | `prefers-color-scheme` media query only; separate dark stylesheet | One set of components, two token sets; the user can override the system; no flash of the wrong theme; works under CSP (external file, no inline script) | One extra small request in `<head>` that blocks rendering for < 1 ms |
+| DD-7 | **Interactive features in a separate `features.js`, progressive enhancement** | Put everything in `main.js`; a UI library (GSAP, Chart.js) | Core content and navigation never depend on the effects; each feature is isolated and testable; no third-party code (privacy, CSP, explainability); the donut chart is ~40 lines of SVG code | More hand-written code than with a library; effects must be re-checked for reduced motion and no-JS (TC-13, TC-20) |
+
 ## 7. Reuse and licences
 Reused: Inter and Cormorant Garamond fonts (OFL-1.1). Dev-only: axe-core (MPL-2.0), Playwright (Apache-2.0),
 Mermaid CLI (MIT). No copied code, templates or images. Details: `THIRD_PARTY.md`.
 
-## 8. Visual design
+## 8. Visual design (v2, after teacher feedback)
 Warm "editorial" palette (paper `#f7f2eb`, ink `#2b211c`, terracotta accent `#9b4a34`, contrast 5.5:1 on the background),
 serif headings (Cormorant Garamond) + sans-serif body (Inter), arch-shaped portrait frame, card grid, subtle
-fade-in animations disabled for users who prefer reduced motion. Inspired by the restrained layouts of the
+fade-in animations disabled for users who prefer reduced motion.
+Version 2 adds: animated "aurora" gradient and film-grain texture, word-by-word headline animation, floating
+data chips around the portrait, a rotating marquee band, bento grid, terminal-style cards, a donut chart,
+numbered roadmap, cursor spotlight on cards, 3-D tilt on the portrait, a dark theme (paper `#15100e`, accent
+`#eb9b7f`), a command palette and smooth cross-page View Transitions. All motion is disabled with
+`prefers-reduced-motion`, and every effect is decorative: content stays readable without JavaScript. Inspired by the restrained layouts of the
 reference sites (karpathy.ai, lexfridman.com, mihaileric.com) without copying them.

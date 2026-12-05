@@ -1,7 +1,7 @@
 # Requirements baseline (T1)
 
 Project: trilingual personal website of Lyazzat Nurperzentova — KBTU, Software Engineering, TSIS #01.
-Version: 1.0 · Baseline date: 2026-12-04
+Version: 1.1 · Baseline date: 2026-12-04 · Updated 2026-12-05 after teacher feedback (iteration 3: FR-11…FR-14)
 
 ## 1. Target audience
 | Audience | What they need |
@@ -49,6 +49,10 @@ Version: 1.0 · Baseline date: 2026-12-04
 | FR-08 | "Plans & skills" page shows the career goal, a roadmap, skills from coursework and this website as a project. | Must |
 | FR-09 | A privacy statement is reachable from the footer of every page. | Must |
 | FR-10 | Unknown URLs show a styled 404 page with a link back home. | Should |
+| FR-11 | Visitors can switch between a light and a dark theme; the system preference is used by default and the choice is remembered. | Must (it. 3) |
+| FR-12 | A command palette (Ctrl+K / ⌘K or the Search button) lets visitors search pages and run actions (theme, language, copy email) with the keyboard. | Should (it. 3) |
+| FR-13 | The Education page visualises completed courses by area in a chart and lets visitors filter subjects by area. | Must (it. 3) |
+| FR-14 | The Home page presents key facts interactively: an animated SQL "query about me", animated counters and hobby tiles; the Contact page has a copy-email button and a character counter. | Must (it. 3) |
 
 ## 7. Non-functional requirements
 | ID | Category | Requirement (measurable) |
@@ -99,6 +103,16 @@ Version: 1.0 · Baseline date: 2026-12-04
 - AC-19 Given a real phone and a second browser (Firefox/Safari), When I browse all pages, Then layout and switching work. → MT-03, MT-04
 - AC-20 Given another person uses the site, When they complete 4 tasks, Then problems are recorded and fixed. → MT-05
 
+**US-09** As a visitor who prefers dark screens or uses the site at night, I want a dark theme so that reading is comfortable.
+- AC-21 Given any page, When I press the theme button (or my system uses dark mode), Then the dark theme is applied, remembered across pages and all text keeps WCAG AA contrast. → TC-17
+
+**US-10** As a keyboard-oriented IT visitor, I want a command palette so that I can jump anywhere quickly.
+- AC-22 Given any page, When I press Ctrl+K and type, Then matching pages/actions are listed, Enter runs one, Esc closes it and focus returns. → TC-18
+
+**US-11** As a recruiter for data roles, I want to see Lyazzat's studies as data so that I quickly understand her profile.
+- AC-23 Given the Education page, When it loads, Then a chart shows 22 completed courses by area and filter buttons show only the chosen area with an announced count. → TC-19
+- AC-24 Given the Home page, When I scroll to "At a glance", Then the SQL query types itself and shows its result, counters count up, and with reduced motion everything is shown immediately. → TC-20
+
 ## 9. Prioritised backlog
 | # | Item | Links | Priority | Iteration |
 |---|---|---|---|---|
@@ -112,5 +126,10 @@ Version: 1.0 · Baseline date: 2026-12-04
 | 8 | Agentic code review and corrections | T7 | Must | 2 |
 | 9 | 404 page, .htaccess security headers | FR-10, NFR-06 | Should | 2 |
 | 10 | Deploy to InfinityFree, deployed-site checks, user test | T8, MT-01..05 | Must | 2 |
-| 11 | Dark theme | — | Could | backlog |
-| 12 | Portfolio of data-analysis projects page | — | Could | backlog (future) |
+| 11 | **Teacher feedback: site must be impressive, not "too simple"** → full visual redesign | NFR-01, NFR-03 | Must | 3 |
+| 12 | Dark theme | FR-11 | Must | 3 (was "Could") |
+| 13 | Command palette | FR-12 | Should | 3 |
+| 14 | Courses chart + subject filter | FR-13 | Must | 3 |
+| 15 | SQL terminal, counters, copy email | FR-14 | Must | 3 |
+| 16 | Tests TC-17…TC-20 | AC-21…AC-24 | Must | 3 |
+| 17 | Portfolio of data-analysis projects page | — | Could | backlog (future) |

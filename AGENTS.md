@@ -17,13 +17,15 @@ Only change what the task asks. Requirements live in `docs/requirements.md` (FR-
   Keys are `section.item` (e.g. `edu.s.db.d`); keys ending in `_html` may contain inline markup.
 - Pages are edited in `src/pages/*.html`; shared header/footer in `src/partials/`. Never edit `public/*.html` by hand.
 - Internal links carry `data-internal` so `main.js` can add `?lang=`.
-- CSS: use the design tokens in `:root`; mobile breakpoints at 880 px and 480 px; respect `prefers-reduced-motion`.
+- CSS: use the design tokens in `:root` (light) and `:root[data-theme="dark"]`; mobile breakpoints at 880 px and 480 px; respect `prefers-reduced-motion`.
+- JS: core behaviour in `main.js`; visual/interactive features in `features.js` as isolated blocks that check their elements exist. Use `window.Site.t(key)` for text and the `site:lang` event to re-render after a language switch. Set styles only through CSSOM (`el.style.setProperty`), never `style=""` attributes.
+- Every new feature must work with the keyboard, without JavaScript (content still readable) and with reduced motion.
 - Commit messages: `type: summary` (feat, fix, docs, test, refactor), reference DEF-xx / FR-xx when relevant.
 
 ## Commands
 ```bash
 python3 tools/build.py          # build public/*.html
-python3 tests/test_site.py      # must print 16/16 passed before committing
+python3 tests/test_site.py      # must print 20/20 passed before committing
 ```
 
 ## Acceptance criteria

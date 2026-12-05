@@ -1,7 +1,7 @@
 # Test plan (T6)
 
 ## Automated tests — `python3 tests/test_site.py`
-16 tests (TC-01…TC-16) run in headless Chrome via Playwright, with axe-core for accessibility.
+20 tests (TC-01…TC-20) run in headless Chrome via Playwright, with axe-core for accessibility.
 The local test server sends the same Content-Security-Policy as `public/.htaccess`.
 Results: `tests/results.md` / `tests/results.json`. The same suite runs against the live site with
 `BASE_URL=https://<subdomain> python3 tests/test_site.py`.
@@ -31,3 +31,8 @@ Results: `tests/results.md` / `tests/results.json`. The same suite runs against 
 | DEF-11 | Agentic review #7 | Long Cyrillic messages produced `mailto:` links > 2000 characters that some email apps cut | Medium | `maxlength` 1000 + length check with a translated error | Fixed (commit 3) |
 | DEF-12 | Agentic review #13 | Unnatural Russian ("Исчисление", "дизайн", photo sentence); KK "негіздері" ≠ "Principles" | Low | Wording corrected in `i18n.js` | Fixed (commit 3) |
 | DEF-13 | Owner review (AI exchange 6) | Portrait looked too zoomed in: the `height` attribute of `<img>` overrode the CSS `aspect-ratio`, so `object-fit: cover` cut off the sides. Owner also supplied a better photo | Medium | `height: auto` on the portrait; new photo cropped wider (owner's choice) | Fixed (commit 5) |
+| DEF-14 | TC-06 (iteration 3) | The rotated marquee band made the home page 4–20 px wider than the screen at every width | Medium | `overflow-x: clip` on the hero section | Fixed (commit 6) |
+| DEF-15 | TC-06 (iteration 3) | Long Russian heading "О конфиденциальности" overflowed at 320 px | Low | Headings wrap/hyphenate (`overflow-wrap`, `hyphens: auto`) | Fixed (commit 6) |
+| DEF-16 | Visual check (iteration 3) | Empty toast pill was visible at the bottom edge of the screen | Low | Toast hidden with `visibility` until shown | Fixed (commit 6) |
+| DEF-17 | TC-16 (test defect) | Hygiene check flagged the legitimate HTML `placeholder` attribute as placeholder text | Low | Check limited to visible text in HTML | Fixed |
+| DEF-18 | TC-20 (test defect) | `wait_for_function` with an expression string is blocked by the site's CSP (`unsafe-eval`) | Low | Tests use function syntax `() => …` | Fixed |

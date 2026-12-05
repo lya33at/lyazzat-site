@@ -10,8 +10,8 @@ Trilingual (Kazakh / Russian / English) static personal website, built as
 ## Pages
 | Page | File | Content |
 |---|---|---|
-| Home | `index.html` | Intro, photo, quick facts, free time |
-| Education | `education.html` | KBTU, Information Systems, School No. 56 (Aktobe), completed and current subjects |
+| Home | `index.html` | Animated intro, photo, SQL "query about me", counters, hobbies |
+| Education | `education.html` | KBTU, School No. 56 (Aktobe), donut chart of courses by area, filterable subjects |
 | Beyond study | `activities.html` | Work as mathematics curator, achievements, hobbies |
 | Plans & skills | `plans.html` | Data-analyst career goal, roadmap, skills, this project |
 | Contact | `contact.html` | Email, validated contact form (opens email app), privacy statement |
@@ -25,13 +25,16 @@ public/                 ← deployed to InfinityFree htdocs/
   robots.txt
   assets/css/style.css  ← all styles (design tokens, layout, components)
   assets/js/i18n.js     ← ALL text in kk / ru / en (single source of content)
-  assets/js/main.js     ← language switching, mobile menu, animations, form validation
+  assets/js/theme.js    ← sets light/dark theme before the page is painted
+  assets/js/main.js     ← core: language switching, mobile menu, form validation
+  assets/js/features.js ← v2 features: dark mode, SQL terminal, counters, donut chart,
+                          subject filter, command palette (Ctrl+K), copy email, effects
   assets/img/           ← photo (cropped, EXIF removed), favicon
   assets/fonts/         ← self-hosted Inter + Cormorant Garamond (OFL-1.1)
 src/partials/           ← shared header (head.html) and footer (foot.html)
 src/pages/              ← page templates with {{key}} placeholders
 tools/build.py          ← assembles public/*.html from src/ + English fallback text
-tests/test_site.py      ← 16 automated tests (Playwright + axe-core)
+tests/test_site.py      ← 20 automated tests (Playwright + axe-core)
 docs/                   ← requirements, design, UML (Mermaid), wireframes, AI evidence
 ```
 
