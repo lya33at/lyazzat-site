@@ -95,8 +95,10 @@
               <textarea id="message" name="message" maxlength="1000" required aria-describedby="message-error"></textarea>
               <p class="error" id="message-error" aria-live="polite"></p>
             </div>
-            <p class="form-note" data-i18n="contact.note">This form does not send or store anything on a server. It opens the message, ready to send, in your email app.</p>
-            <button class="btn btn-primary" type="submit"><span data-i18n="contact.send">Open in email app</span>
+            <p class="form-note" data-i18n="contact.note">This website does not store or send your message itself. Gmail receives the draft details if you choose Gmail. You must send the email yourself.</p>
+            <button class="btn btn-primary" type="submit" value="gmail"><span data-i18n="contact.gmail">Open in Gmail</span></button>
+            <button class="btn btn-ghost" type="submit" value="copy" data-i18n="contact.copyMessage">Copy message</button>
+            <button class="btn btn-ghost" type="submit" value="mailto"><span data-i18n="contact.send">Open in email app</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
@@ -106,9 +108,9 @@
       <section class="section" id="privacy" aria-labelledby="privacy-title">
         <div class="section-title reveal"><span class="num">§</span><h2 id="privacy-title" data-i18n="privacy.title">Privacy statement</h2></div>
         <ul class="subject-list reveal narrow">
-          <li data-i18n="privacy.1">The site itself uses no analytics or trackers and sets no cookies. The free hosting provider (InfinityFree) adds one technical cookie (__test) to protect the server from bots.</li>
+          <li data-i18n="privacy.1">This site uses no cookies, analytics or trackers.</li>
           <li data-i18n="privacy.2">Only your language and theme choices are saved in your browser (localStorage).</li>
-          <li data-i18n="privacy.3">The contact form does not send data to any server.</li>
+          <li data-i18n="privacy.3">This website does not store messages. Choosing Gmail transfers draft details to Google.</li>
           <li data-i18n="privacy.4">I publish only information I am comfortable sharing: no phone number, address, grades or documents.</li>
           <li data-i18n="privacy.5">The photo is my own and is published with my consent; people in the background are far away and cannot be identified.</li>
         </ul>
