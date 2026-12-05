@@ -1,7 +1,9 @@
 /*
  * data.js — Lyazzat's own lists (books, dramas, music) used by the bookshelf, the drama shelf,
  * the playlist and the SQL playground. Provided by Lyazzat on 5 Dec 2026.
- * Titles of books and dramas are given in kk / ru / en; song titles stay in their original form.
+ * Titles: en = official English titles; ru and kk = the Russian edition titles Lyazzat read/watched
+ * (most have no official Kazakh translation — her decision, 5 Dec); the Kazakh novel keeps its original title.
+ * Song titles stay in their original form.
  * Only titles and creators are listed (no covers, no lyrics, no audio).
  */
 window.SITE_DATA = {
@@ -13,7 +15,7 @@ window.SITE_DATA = {
     "en": "Nicholas Sparks"
    },
    "title": {
-    "kk": "Естелік күнделігі",
+    "kk": "Дневник памяти",
     "ru": "Дневник памяти",
     "en": "The Notebook"
    }
@@ -25,7 +27,7 @@ window.SITE_DATA = {
     "en": "Nicholas Sparks"
    },
    "title": {
-    "kk": "Сүюге асық",
+    "kk": "Спеши любить",
     "ru": "Спеши любить",
     "en": "A Walk to Remember"
    }
@@ -37,7 +39,7 @@ window.SITE_DATA = {
     "en": "Agatha Christie"
    },
    "title": {
-    "kk": "Әліпби бойынша кісі өлтіру",
+    "kk": "Убийство по алфавиту",
     "ru": "Убийство по алфавиту",
     "en": "The A.B.C. Murders"
    }
@@ -49,7 +51,7 @@ window.SITE_DATA = {
     "en": "Agatha Christie"
    },
    "title": {
-    "kk": "Үлкен төрттік",
+    "kk": "Большая четвёрка",
     "ru": "Большая четвёрка",
     "en": "The Big Four"
    }
@@ -61,7 +63,7 @@ window.SITE_DATA = {
     "en": "Franck Thilliez"
    },
    "title": {
-    "kk": "Өлілер бөлмесі",
+    "kk": "Комната мёртвых",
     "ru": "Комната мёртвых",
     "en": "The Room of the Dead"
    }
@@ -73,7 +75,7 @@ window.SITE_DATA = {
     "en": "Franck Thilliez"
    },
    "title": {
-    "kk": "Басқатырғыш",
+    "kk": "Головоломка",
     "ru": "Головоломка",
     "en": "Puzzle"
    }
@@ -85,7 +87,7 @@ window.SITE_DATA = {
     "en": "Franck Thilliez"
    },
    "title": {
-    "kk": "Сынықтар",
+    "kk": "Переломы",
     "ru": "Переломы",
     "en": "Fractures"
    }
@@ -97,7 +99,7 @@ window.SITE_DATA = {
     "en": "Haruki Murakami"
    },
    "title": {
-    "kk": "Түссіз Цкуру Тадзаки және оның сапар жылдары",
+    "kk": "Бесцветный Цкуру Тадзаки и годы его странствий",
     "ru": "Бесцветный Цкуру Тадзаки и годы его странствий",
     "en": "Colorless Tsukuru Tazaki and His Years of Pilgrimage"
    }
@@ -121,7 +123,7 @@ window.SITE_DATA = {
     "en": "Daniel Keyes"
    },
    "title": {
-    "kk": "Элджернонға арналған гүлдер",
+    "kk": "Цветы для Элджернона",
     "ru": "Цветы для Элджернона",
     "en": "Flowers for Algernon"
    }
@@ -133,7 +135,7 @@ window.SITE_DATA = {
     "en": "Daniel Keyes"
    },
    "title": {
-    "kk": "Билли Миллиганның жұмбақ тарихы",
+    "kk": "Таинственная история Билли Миллигана",
     "ru": "Таинственная история Билли Миллигана",
     "en": "The Minds of Billy Milligan"
    }
@@ -157,7 +159,7 @@ window.SITE_DATA = {
     "en": "James Clear"
    },
    "title": {
-    "kk": "Атомдық әдеттер",
+    "kk": "Атомные привычки",
     "ru": "Атомные привычки",
     "en": "Atomic Habits"
    }
@@ -167,7 +169,7 @@ window.SITE_DATA = {
   {
    "year": 2026,
    "title": {
-    "kk": "100 күндік өтірік",
+    "kk": "100 дней лжи",
     "ru": "100 дней лжи",
     "en": "100 Days of Lies"
    }
@@ -175,7 +177,7 @@ window.SITE_DATA = {
   {
    "year": 2024,
    "title": {
-    "kk": "Көз жас патшайымы",
+    "kk": "Королева слёз",
     "ru": "Королева слёз",
     "en": "Queen of Tears"
    }
@@ -183,7 +185,7 @@ window.SITE_DATA = {
   {
    "year": 2022,
    "title": {
-    "kk": "Жандар алхимиясы",
+    "kk": "Алхимия душ",
     "ru": "Алхимия душ",
     "en": "Alchemy of Souls"
    }
@@ -191,7 +193,7 @@ window.SITE_DATA = {
   {
    "year": 2017,
    "title": {
-    "kk": "Сен ұйықтап жатқанда",
+    "kk": "Пока ты спишь",
     "ru": "Пока ты спишь",
     "en": "While You Were Sleeping"
    }
@@ -199,7 +201,7 @@ window.SITE_DATA = {
   {
    "year": 2021,
    "title": {
-    "kk": "Тышқан",
+    "kk": "Мышь",
     "ru": "Мышь",
     "en": "Mouse"
    }
@@ -207,7 +209,7 @@ window.SITE_DATA = {
   {
    "year": 2025,
    "title": {
-    "kk": "Өмір саған мандарин сыйлағанда",
+    "kk": "Когда жизнь даёт тебе мандарины",
     "ru": "Когда жизнь даёт тебе мандарины",
     "en": "When Life Gives You Tangerines"
    }
@@ -215,7 +217,7 @@ window.SITE_DATA = {
   {
    "year": 2015,
    "title": {
-    "kk": "1988-ге жауап",
+    "kk": "Ответ в 1988",
     "ru": "Ответ в 1988",
     "en": "Reply 1988"
    }
@@ -231,7 +233,7 @@ window.SITE_DATA = {
   {
    "year": 2023,
    "title": {
-    "kk": "Жылтыраған қарбыз",
+    "kk": "Мерцающий арбуз",
     "ru": "Мерцающий арбуз",
     "en": "Twinkling Watermelon"
    }
@@ -239,7 +241,7 @@ window.SITE_DATA = {
   {
    "year": 2022,
    "title": {
-    "kk": "Ертең",
+    "kk": "Завтра",
     "ru": "Завтра",
     "en": "Tomorrow"
    }
@@ -247,7 +249,7 @@ window.SITE_DATA = {
   {
    "year": 2021,
    "title": {
-    "kk": "Делюкс такси",
+    "kk": "Такси Делюкс",
     "ru": "Такси Делюкс",
     "en": "Taxi Driver"
    }

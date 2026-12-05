@@ -605,7 +605,7 @@ def t_shelves(ctx, base):
     assert page.locator(".book").count() == 13 and page.locator(".drama").count() == 11
     assert page.locator("[data-track]").count() == len(data["songs"])
     page.focus(".book[data-book='9']")
-    assert "Элджернонға арналған гүлдер" in page.inner_text("[data-book-detail]")
+    assert "Цветы для Элджернона" in page.inner_text("[data-book-detail]")
     page.click('.lang-switch button[data-lang="en"]')
     assert "Flowers for Algernon" in page.inner_text("[data-book-detail]") and "Daniel Keyes" in page.inner_text("[data-book-detail]")
     card = page.locator(".drama[data-drama='1']")
