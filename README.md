@@ -3,7 +3,7 @@
 Trilingual (Kazakh / Russian / English) static personal website, built as
 **KBTU Software Engineering — TSIS #01 "Vibe-Coded Personal Website"**.
 
-- **Live site:** see `04_Demo.txt` (InfinityFree free subdomain, HTTPS)
+- **Live site:** https://lyazzattthebest.freedev.app
 - **Stack:** plain HTML5, CSS, vanilla JavaScript. No framework, no backend, no database.
 - **Hosting:** InfinityFree (free plan, Apache). Only the `public/` folder is uploaded.
 
@@ -14,7 +14,7 @@ Trilingual (Kazakh / Russian / English) static personal website, built as
 | Education | `education.html` | KBTU, School No. 56 (Aktobe), map route Aktobe → Almaty, donut chart of courses by area, filterable subjects |
 | Beyond study | `activities.html` | Curator work, achievements, bookshelf, drama cards, playlist, hobbies |
 | Plans & skills | `plans.html` | Data-analyst career goal, roadmap, skills, this project |
-| Contact | `contact.html` | Email, validated contact form (opens email app), privacy statement |
+| Contact | `contact.html` | Email, validated contact form with Gmail, clipboard and email app options, privacy statement |
 | 404 | `404.html` | Friendly error page |
 
 ## Repository structure
@@ -26,10 +26,11 @@ public/                 ← deployed to InfinityFree htdocs/
   assets/css/style.css  ← all styles (design tokens, layout, components)
   assets/js/i18n.js     ← ALL text in kk / ru / en (single source of content)
   assets/js/theme.js    ← sets light/dark theme before the page is painted
-  assets/js/main.js     ← core: language switching, mobile menu, form validation
-  assets/js/data.js     ← Lyazzat's books, dramas and songs (JSON after "window.SITE_DATA =")
-  assets/js/features.js ← features: dark mode, SQL terminal, counters, donut chart,
-                          subject filter, command palette (Ctrl+K), copy email, effects,
+  assets/js/main.js     ← language switching, mobile menu, form validation,
+                          Gmail, clipboard and email app support
+  assets/js/data.js     ← Lyazzat's books, dramas and songs
+  assets/js/features.js ← dark mode, SQL terminal, counters, donut chart,
+                          subject filter, command palette (Ctrl+K), copy email,
                           live SQL playground, bookshelf, drama cards, playlist, map route
   assets/img/           ← photo (cropped, EXIF removed), favicon
   assets/fonts/         ← self-hosted Inter + Cormorant Garamond (OFL-1.1)
@@ -42,12 +43,12 @@ docs/                   ← requirements, design, UML (Mermaid), wireframes, AI 
 
 ## Commands
 ```bash
-python3 tools/build.py              # rebuild public/*.html after editing src/ or i18n.js
-python3 -m http.server 8000 -d public   # preview at http://localhost:8000
-npm install                         # dev only: axe-core for accessibility tests
-pip install playwright              # dev only
-python3 tests/test_site.py          # run all tests against local build
-BASE_URL=https://<subdomain> python3 tests/test_site.py   # run against deployed site
+python3 tools/build.py
+python3 -m http.server 8000 -d public
+npm install
+pip install playwright
+python3 tests/test_site.py
+BASE_URL=https://lyazzattthebest.freedev.app python3 tests/test_site.py
 ```
 
 ## How to change content
@@ -60,7 +61,45 @@ BASE_URL=https://<subdomain> python3 tests/test_site.py   # run against deployed
 2. Open **Online File Manager** → `htdocs/` → delete the default `index2.html`.
 3. Upload the **contents** of `public/` (including the hidden `.htaccess`) into `htdocs/`.
 4. In the client area enable **Free SSL** for the subdomain; wait until it is active.
-5. Open `https://<subdomain>/` and run the manual checks in `docs/test-plan.md` (MT-01..MT-05).
+5. Open https://lyazzattthebest.freedev.app and run the manual checks in `docs/test-plan.md` (MT-01..MT-05).
+
+## Contact form
+
+The contact form validates user input and provides three options:
+- Open the prepared message in Gmail.
+- Copy the message to the clipboard.
+- Open the prepared message in the default email application.
+
+The website does not send or store form submissions on a server. Users send their messages through their chosen email service.
+
+## Testing and user feedback
+
+The project includes 23 automated tests covering functionality and accessibility. The previous version passed all 23 tests. The updated version requires a final regression test.
+
+Independent user testing was conducted by a university student studying in another city.
+
+| Parameter | Result |
+|---|---|
+| Device | iPhone 14 |
+| Browser | Safari |
+| Website accessibility | Passed |
+| Functionality | All functions worked according to user feedback |
+| Design | Positive feedback |
+| Overall rating | 5/5 |
+
+The participant liked the design and overall implementation. However, she sometimes felt slightly lost among the different sections of information.
+
+## Final improvements
+
+- Migrated the website to a new working InfinityFree subdomain.
+- Improved the contact form with Gmail and clipboard support.
+- Updated contact form translations in Kazakh, Russian and English.
+- Conducted independent mobile user testing.
+
+## Future improvements
+
+- Improve information organization and navigation clarity.
+- Continue testing across different devices and browsers.
 
 ## Licence
 Code: MIT (see `LICENSE`). Personal text and photo: © Lyazzat Nurperzentova, all rights reserved.
