@@ -390,8 +390,9 @@ def t_privacy(ctx, base):
             page.wait_for_load_state("networkidle")
     assert hosts == {origin}, f"third-party hosts: {hosts - {origin}}"
     assert not console, console
-    cookies = ctx.cookies()
-    assert not cookies, cookies
+    cookies = [c["name"] for c in ctx.cookies()]
+    # On InfinityFree the hosting adds its anti-bot cookie "__test" (disclosed in the privacy statement, DEF-24)
+    assert not [c for c in cookies if c != "__test" or "127.0.0.1" in base], cookies
     r = page.goto(f"{base}/index.html")
     for h in ["content-security-policy", "x-content-type-options", "referrer-policy", "x-frame-options"]:
         assert h in r.headers, f"missing header {h}"
