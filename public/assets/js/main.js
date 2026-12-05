@@ -10,7 +10,7 @@
   var STORAGE_KEY = "site-lang";
   var dict = window.I18N || {};
 
-  document.documentElement.classList.remove("no-js");
+  document.documentElement.classList.remove("no-js"); // also done early by theme.js
 
   /* ---------- Safe storage (private mode / blocked storage must not break the site) ---------- */
   function readStoredLang() {
@@ -101,6 +101,9 @@
       window.history.replaceState(null, "", url.toString());
     }
 
+    // Let features.js re-render language-dependent widgets (headline animation, chart, palette).
+    document.dispatchEvent(new CustomEvent("site:lang", { detail: { lang: lang } }));
+
     // Re-translate visible form errors so they match the new language.
     var errors = document.querySelectorAll(".error[data-error-key]");
     for (var e = 0; e < errors.length; e++) {
@@ -110,6 +113,12 @@
   }
 
   var currentLang = initialLang();
+  // Small public API used by features.js
+  window.Site = {
+    t: function (key) { return t(currentLang, key); },
+    lang: function () { return currentLang; },
+    setLang: function (lang) { currentLang = lang; applyLang(lang); }
+  };
   applyLang(currentLang);
 
   document.addEventListener("click", function (ev) {
@@ -150,22 +159,6 @@
     var onScroll = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-  }
-
-  /* ---------- Reveal-on-scroll animation ---------- */
-  var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
   /* ---------- Contact form: validate, then open the visitor's email app ---------- */

@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Beyond study — Lyazzat Nurperzentova</title>
   <meta name="description" content="Hobbies, achievements and work as a mathematics curator.">
   <meta name="author" content="Lyazzat Nurperzentova">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f2eb">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
 </head>
 <body data-page="activities">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <div class="progress js-only" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" data-internal data-i18n-html="brand_html">Lyazzat <span>N.</span></a>
@@ -26,8 +29,23 @@
           <li><a href="plans.html" data-internal data-nav="plans" data-i18n="nav.plans">Plans &amp; skills</a></li>
           <li><a href="contact.html" data-internal data-nav="contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
+        <div class="nav-extra js-only">
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle>
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+            <span data-i18n="theme.toggle">Dark / light theme</span>
+          </button>
+        </div>
       </nav>
       <div class="header-tools">
+        <button type="button" class="palette-btn js-only" data-palette-open aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="pb-label" data-i18n="palette.open">Search</span><kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn theme-toggle js-only" data-theme-toggle aria-label="Dark / light theme" data-i18n-attr="aria-label:theme.toggle;title:theme.toggle" title="Dark / light theme">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        </button>
         <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.label">
           <button type="button" data-lang="kk" lang="kk" aria-pressed="false" title="Қазақша">ҚАЗ</button>
           <button type="button" data-lang="ru" lang="ru" aria-pressed="false" title="Русский">РУС</button>
@@ -47,40 +65,69 @@
 
       <section class="section" aria-labelledby="work-title">
         <div class="section-title reveal"><span class="num">01</span><h2 id="work-title" data-i18n="act.work">Work</h2></div>
-        <article class="card reveal narrow">
-          <h3 data-i18n="act.work.title">Mathematics curator</h3>
-          <p data-i18n="act.work.text">I help 11th-grade students with mathematics: I explain topics, answer questions and keep track of their progress. Explaining things to others also helps me check how well I understand them.</p>
+        <article class="card reveal grid grid-2 align-center">
+          <div>
+            <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H4zM8 20h8M12 16v4M8 8h3M8 11h6M15 8l1.5 1.5L19 7"/></svg></div>
+            <h3 data-i18n="act.work.title">Mathematics curator</h3>
+            <p data-i18n="act.work.text">I help 11th-grade students with mathematics: I explain topics, answer questions and keep track of their progress. Explaining things to others also helps me check how well I understand them.</p>
+          </div>
+          <ul class="tags">
+            <li data-i18n="act.work.t1">Explaining topics</li>
+            <li data-i18n="act.work.t2">Answering questions</li>
+            <li data-i18n="act.work.t3">Tracking progress</li>
+          </ul>
         </article>
       </section>
 
       <section class="section" aria-labelledby="ach-title">
         <div class="section-title reveal"><span class="num">02</span><h2 id="ach-title" data-i18n="act.ach">Achievements</h2></div>
         <div class="grid grid-3">
-          <article class="card reveal"><h3 data-i18n="act.ach1.title">Kazakh language &amp; literature olympiads</h3><p data-i18n="act.ach1.text">Took part in various olympiads regularly throughout my school years.</p></article>
-          <article class="card reveal"><h3 data-i18n="act.ach2.title">Essay writing</h3><p data-i18n="act.ach2.text">Wrote many essays at school, which taught me to structure my ideas.</p></article>
-          <article class="card reveal"><h3 data-i18n="act.ach3.title">History research projects</h3><p data-i18n="act.ach3.text">Took part in research-work defences on the history of Kazakhstan.</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></div><h3 data-i18n="act.ach1.title">Kazakh language &amp; literature olympiads</h3><p data-i18n="act.ach1.text">Took part in various olympiads regularly throughout my school years.</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div><h3 data-i18n="act.ach2.title">Essay writing</h3><p data-i18n="act.ach2.text">Wrote many essays at school, which taught me to structure my ideas.</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div><h3 data-i18n="act.ach3.title">History research projects</h3><p data-i18n="act.ach3.text">Took part in research-work defences on the history of Kazakhstan.</p></article>
         </div>
       </section>
 
       <section class="section" aria-labelledby="hobby-title">
         <div class="section-title reveal"><span class="num">03</span><h2 id="hobby-title" data-i18n="act.hobby">Hobbies</h2></div>
-        <div class="grid grid-4">
-          <article class="card reveal"><h3 data-i18n="act.h1.title">Reading</h3><p data-i18n="act.h1.text">A good book is a source of new ideas and rest.</p></article>
-          <article class="card reveal"><h3 data-i18n="act.h2.title">Films &amp; K-dramas</h3><p data-i18n="act.h2.text">I love strong stories and discovering other cultures.</p></article>
-          <article class="card reveal"><h3 data-i18n="act.h3.title">Walks</h3><p data-i18n="act.h3.text">Long walks outdoors help me clear my head and recharge.</p></article>
-          <article class="card reveal"><h3 data-i18n="act.h4.title">Music</h3><p data-i18n="act.h4.text">Music is with me both while studying and on walks.</p></article>
+        <div class="hobbies">
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h13"/></svg></div><h3 data-i18n="act.h1.title">Reading</h3><p data-i18n="act.h1.text">A good book is a source of new ideas and rest.</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><h3 data-i18n="act.h2.title">Films &amp; K-dramas</h3><p data-i18n="act.h2.text">I love strong stories and discovering other cultures.</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="4" r="2"/><path d="m9 22 2-7 3 3v4M7 12l3-4 4 2 3 3M10 8l-1 6"/></svg></div><h3 data-i18n="act.h3.title">Walks</h3><p data-i18n="act.h3.text">Long walks outdoors help me clear my head and recharge.</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3 data-i18n="act.h4.title">Music</h3><p data-i18n="act.h4.text">Music is with me both while studying and on walks.</p></article>
         </div>
       </section>
     </div>
   </main>
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p data-i18n="footer.made">© 2026 Lyazzat Nurperzentova. Built as a Software Engineering project at KBTU.</p>
-      <p><a href="contact.html#privacy" data-internal data-i18n="footer.privacy">Privacy</a> · <a href="mailto:l_nurperzentova@kbtu.kz">l_nurperzentova@kbtu.kz</a></p>
+    <div class="container">
+      <p class="footer-big" data-i18n-html="footer.big_html">Let’s <em>talk data.</em></p>
+      <div class="footer-inner">
+        <p data-i18n="footer.made">© 2026 Lyazzat Nurperzentova. Built as a Software Engineering project at KBTU.</p>
+        <p><a href="contact.html#privacy" data-internal data-i18n="footer.privacy">Privacy</a> · <a href="mailto:l_nurperzentova@kbtu.kz">l_nurperzentova@kbtu.kz</a></p>
+      </div>
     </div>
   </footer>
+
+  <button type="button" class="icon-btn to-top js-only" data-to-top aria-label="Back to top" data-i18n-attr="aria-label:top;title:top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette-backdrop" data-palette-close></div>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <h2 id="palette-title" class="sr-only" data-i18n="palette.title">Quick navigation</h2>
+      <input class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list"
+             placeholder="Type a page or a command…" aria-label="Type a page or a command…" data-i18n-attr="placeholder:palette.placeholder;aria-label:palette.placeholder" autocomplete="off">
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+      <p class="palette-hint" data-i18n="palette.hint">↑ ↓ to move · Enter to open · Esc to close</p>
+    </div>
+  </div>
+
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/features.js"></script>
 </body>
 </html>
 

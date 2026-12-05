@@ -5,8 +5,13 @@
         <p class="eyebrow">404</p>
         <h1 data-i18n="404.title">{{404.title}}</h1>
         <p class="lead" data-i18n="404.text">{{404.text}}</p>
-        <p class="mt-2"><a class="btn btn-primary" href="index.html" data-internal data-i18n="404.btn">{{404.btn}}</a></p>
       </header>
+      <div class="card terminal err-term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>pages.sql</span></div>
+        <div class="term-body"><pre><span class="p">lyazzat=#</span> <span class="k">SELECT</span> * <span class="k">FROM</span> pages <span class="k">WHERE</span> url = <span class="s">'this-page'</span>;
+<span class="p" data-i18n="404.rows">{{404.rows}}</span></pre></div>
+      </div>
+      <p class="mt-2"><a class="btn btn-primary" href="index.html" data-internal data-i18n="404.btn">{{404.btn}}</a></p>
     </div>
   </main>
 {{> foot}}

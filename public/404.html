@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found — Lyazzat Nurperzentova</title>
   <meta name="description" content="The requested page could not be found.">
   <meta name="author" content="Lyazzat Nurperzentova">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f2eb">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/theme.js"></script>
 </head>
 <body data-page="404">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <div class="progress js-only" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/index.html" data-internal data-i18n-html="brand_html">Lyazzat <span>N.</span></a>
@@ -26,8 +29,23 @@
           <li><a href="/plans.html" data-internal data-nav="plans" data-i18n="nav.plans">Plans &amp; skills</a></li>
           <li><a href="/contact.html" data-internal data-nav="contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
+        <div class="nav-extra js-only">
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle>
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+            <span data-i18n="theme.toggle">Dark / light theme</span>
+          </button>
+        </div>
       </nav>
       <div class="header-tools">
+        <button type="button" class="palette-btn js-only" data-palette-open aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="pb-label" data-i18n="palette.open">Search</span><kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn theme-toggle js-only" data-theme-toggle aria-label="Dark / light theme" data-i18n-attr="aria-label:theme.toggle;title:theme.toggle" title="Dark / light theme">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        </button>
         <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.label">
           <button type="button" data-lang="kk" lang="kk" aria-pressed="false" title="Қазақша">ҚАЗ</button>
           <button type="button" data-lang="ru" lang="ru" aria-pressed="false" title="Русский">РУС</button>
@@ -43,18 +61,44 @@
         <p class="eyebrow">404</p>
         <h1 data-i18n="404.title">Page not found</h1>
         <p class="lead" data-i18n="404.text">The link may be out of date or the address may contain a typo.</p>
-        <p class="mt-2"><a class="btn btn-primary" href="/index.html" data-internal data-i18n="404.btn">Back to the home page</a></p>
       </header>
+      <div class="card terminal err-term" aria-hidden="true">
+        <div class="term-bar"><i></i><i></i><i></i><span>pages.sql</span></div>
+        <div class="term-body"><pre><span class="p">lyazzat=#</span> <span class="k">SELECT</span> * <span class="k">FROM</span> pages <span class="k">WHERE</span> url = <span class="s">'this-page'</span>;
+<span class="p" data-i18n="404.rows">(0 rows)</span></pre></div>
+      </div>
+      <p class="mt-2"><a class="btn btn-primary" href="/index.html" data-internal data-i18n="404.btn">Back to the home page</a></p>
     </div>
   </main>
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p data-i18n="footer.made">© 2026 Lyazzat Nurperzentova. Built as a Software Engineering project at KBTU.</p>
-      <p><a href="/contact.html#privacy" data-internal data-i18n="footer.privacy">Privacy</a> · <a href="mailto:l_nurperzentova@kbtu.kz">l_nurperzentova@kbtu.kz</a></p>
+    <div class="container">
+      <p class="footer-big" data-i18n-html="footer.big_html">Let’s <em>talk data.</em></p>
+      <div class="footer-inner">
+        <p data-i18n="footer.made">© 2026 Lyazzat Nurperzentova. Built as a Software Engineering project at KBTU.</p>
+        <p><a href="/contact.html#privacy" data-internal data-i18n="footer.privacy">Privacy</a> · <a href="mailto:l_nurperzentova@kbtu.kz">l_nurperzentova@kbtu.kz</a></p>
+      </div>
     </div>
   </footer>
+
+  <button type="button" class="icon-btn to-top js-only" data-to-top aria-label="Back to top" data-i18n-attr="aria-label:top;title:top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette-backdrop" data-palette-close></div>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <h2 id="palette-title" class="sr-only" data-i18n="palette.title">Quick navigation</h2>
+      <input class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list"
+             placeholder="Type a page or a command…" aria-label="Type a page or a command…" data-i18n-attr="placeholder:palette.placeholder;aria-label:palette.placeholder" autocomplete="off">
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+      <p class="palette-hint" data-i18n="palette.hint">↑ ↓ to move · Enter to open · Esc to close</p>
+    </div>
+  </div>
+
   <script src="/assets/js/i18n.js"></script>
   <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/features.js"></script>
 </body>
 </html>
 

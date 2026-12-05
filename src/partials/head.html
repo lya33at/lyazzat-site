@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{meta.@page.title}}</title>
   <meta name="description" content="{{meta.@page.desc}}">
   <meta name="author" content="Lyazzat Nurperzentova">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f2eb">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
 </head>
 <body data-page="@page">
   <a class="skip-link" href="#main" data-i18n="skip">{{skip}}</a>
+  <div class="progress js-only" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" data-internal data-i18n-html="brand_html">{{brand_html}}</a>
@@ -26,8 +29,23 @@
           <li><a href="plans.html" data-internal data-nav="plans" data-i18n="nav.plans">{{nav.plans}}</a></li>
           <li><a href="contact.html" data-internal data-nav="contact" data-i18n="nav.contact">{{nav.contact}}</a></li>
         </ul>
+        <div class="nav-extra js-only">
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle>
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+            <span data-i18n="theme.toggle">{{theme.toggle}}</span>
+          </button>
+        </div>
       </nav>
       <div class="header-tools">
+        <button type="button" class="palette-btn js-only" data-palette-open aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="pb-label" data-i18n="palette.open">{{palette.open}}</span><kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn theme-toggle js-only" data-theme-toggle aria-label="{{theme.toggle}}" data-i18n-attr="aria-label:theme.toggle;title:theme.toggle" title="{{theme.toggle}}">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        </button>
         <div class="lang-switch" role="group" aria-label="{{lang.label}}" data-i18n-attr="aria-label:lang.label">
           <button type="button" data-lang="kk" lang="kk" aria-pressed="false" title="Қазақша">ҚАЗ</button>
           <button type="button" data-lang="ru" lang="ru" aria-pressed="false" title="Русский">РУС</button>

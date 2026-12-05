@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:56197",
+  "base": "http://127.0.0.1:42601",
   "browser": "Chrome 158.0.8127.88",
   "results": [
     {
@@ -28,7 +28,7 @@
       "title": "Translation completeness: same keys, no empty or untranslated values",
       "req": "FR-03, NFR-07, AC-04",
       "result": "PASS",
-      "evidence": "173 keys present in kk/ru/en; none empty; all 154 keys used by pages exist"
+      "evidence": "216 keys present in kk/ru/en; none empty; all 179 keys used by pages exist"
     },
     {
       "id": "TC-05",
@@ -105,7 +105,7 @@
       "title": "Performance: page weight and load time",
       "req": "NFR-02, AC-15",
       "result": "PASS",
-      "evidence": "heaviest page ≈ 347 KB (< 600 KB); DOMContentLoaded < 2 s locally"
+      "evidence": "heaviest page ≈ 399 KB (< 600 KB); DOMContentLoaded < 2 s locally"
     },
     {
       "id": "TC-16",
@@ -113,6 +113,34 @@
       "req": "NFR-06, NFR-08, AC-16",
       "result": "PASS",
       "evidence": "no secrets/placeholder text; every asset referenced; public/ matches build output; no inline styles or scripts"
+    },
+    {
+      "id": "TC-17",
+      "title": "Dark theme: toggle, saved choice, system preference, contrast in both themes",
+      "req": "FR-11, NFR-03, AC-21",
+      "result": "PASS",
+      "evidence": "toggle switches theme, aria-pressed and theme-color; choice kept across pages; system dark mode respected; axe: 0 serious/critical issues on 5 pages in dark theme"
+    },
+    {
+      "id": "TC-18",
+      "title": "Command palette: Ctrl+K, search, keyboard, focus management",
+      "req": "FR-12, NFR-03, AC-22",
+      "result": "PASS",
+      "evidence": "opens with Ctrl+K as modal dialog; 11 commands; search filters (RU, KK); Tab trapped; Esc returns focus; language and page commands work"
+    },
+    {
+      "id": "TC-19",
+      "title": "Education: donut chart matches data, subject filter with live status",
+      "req": "FR-13, NFR-03, AC-23",
+      "result": "PASS",
+      "evidence": "legend sums to 22 and 5 donut segments fill the full circle; filter counts 14/5/4/3/2; filtering, aria-pressed and translated live status work"
+    },
+    {
+      "id": "TC-20",
+      "title": "Home widgets: SQL terminal, counters, copy email, reduced motion",
+      "req": "FR-14, NFR-05, AC-24",
+      "result": "PASS",
+      "evidence": "query types and result appears; counter reaches 22; reduced motion shows final state and stops animations; copy button: 'Email copied to clipboard' (clipboard = l_nurperzentova@kbtu.kz)"
     }
   ]
 }

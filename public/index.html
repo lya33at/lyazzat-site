@@ -1,19 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en" class="no-js" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lyazzat Nurperzentova — Information Systems student at KBTU</title>
   <meta name="description" content="Personal website of Lyazzat Nurperzentova: studies at KBTU, interests, achievements and her plan to become a data analyst.">
   <meta name="author" content="Lyazzat Nurperzentova">
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f7f2eb">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
 </head>
 <body data-page="index">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+  <div class="progress js-only" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" data-internal data-i18n-html="brand_html">Lyazzat <span>N.</span></a>
@@ -26,8 +29,23 @@
           <li><a href="plans.html" data-internal data-nav="plans" data-i18n="nav.plans">Plans &amp; skills</a></li>
           <li><a href="contact.html" data-internal data-nav="contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
+        <div class="nav-extra js-only">
+          <button type="button" class="icon-btn theme-toggle" data-theme-toggle>
+            <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+            <span data-i18n="theme.toggle">Dark / light theme</span>
+          </button>
+        </div>
       </nav>
       <div class="header-tools">
+        <button type="button" class="palette-btn js-only" data-palette-open aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="pb-label" data-i18n="palette.open">Search</span><kbd>Ctrl K</kbd>
+        </button>
+        <button type="button" class="icon-btn theme-toggle js-only" data-theme-toggle aria-label="Dark / light theme" data-i18n-attr="aria-label:theme.toggle;title:theme.toggle" title="Dark / light theme">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        </button>
         <div class="lang-switch" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.label">
           <button type="button" data-lang="kk" lang="kk" aria-pressed="false" title="Қазақша">ҚАЗ</button>
           <button type="button" data-lang="ru" lang="ru" aria-pressed="false" title="Русский">РУС</button>
@@ -39,43 +57,89 @@
 
   <main id="main">
     <section class="hero">
+      <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="container hero-grid">
-        <div class="reveal">
-          <p class="eyebrow" data-i18n="home.eyebrow">Information Systems · KBTU</p>
-          <h1 data-i18n-html="home.title_html">Hi, I’m Lyazzat — <em>a future data analyst</em></h1>
-          <p class="lead" data-i18n="home.lead">I’m a third-year Information Systems student at Kazakh-British Technical University. I’m building the skills I need to turn data into clear, useful answers.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="education.html" data-internal data-i18n="home.cta1">About my education</a>
+        <div>
+          <p class="status-pill reveal"><span class="dot" aria-hidden="true"></span><span data-i18n="home.status">3rd-year student · KBTU, Almaty</span></p>
+          <p class="eyebrow reveal" data-i18n="home.eyebrow">Information Systems · KBTU</p>
+          <h1 data-i18n-html="home.title_html" data-split>Hi, I’m Lyazzat — <em>a future data analyst</em></h1>
+          <p class="lead reveal" data-i18n="home.lead">I’m a third-year Information Systems student at Kazakh-British Technical University. I’m building the skills I need to turn data into clear, useful answers.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="education.html" data-internal><span data-i18n="home.cta1">About my education</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
             <a class="btn btn-ghost" href="contact.html" data-internal data-i18n="home.cta2">Get in touch</a>
           </div>
         </div>
-        <figure class="portrait reveal">
-          <img src="assets/img/lyazzat.jpg" width="760" height="950" alt="Portrait of Lyazzat Nurperzentova" data-i18n-attr="alt:home.photo.alt" fetchpriority="high">
+        <figure class="portrait reveal" data-tilt>
+          <div class="portrait-frame">
+            <img src="assets/img/lyazzat.jpg" width="760" height="950" alt="Portrait of Lyazzat Nurperzentova" data-i18n-attr="alt:home.photo.alt" fetchpriority="high">
+          </div>
           <figcaption data-i18n="home.photo.caption">Studying at KBTU</figcaption>
+          <span class="chip-float chip-1" aria-hidden="true"><b>SQL</b> SELECT *</span>
+          <span class="chip-float chip-2" aria-hidden="true">ҚАЗ · РУС · ENG</span>
+          <span class="chip-float chip-3" aria-hidden="true"><b>x̄</b> = Σx / n</span>
         </figure>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <ul>
+            <li data-i18n="plans.sk1">SQL &amp; relational databases</li><li data-i18n="plans.sk2">Statistics</li><li data-i18n="plans.sk3">Programming fundamentals</li>
+            <li data-i18n="plans.sk5">Algorithms &amp; data structures</li><li data-i18n="act.work.title">Mathematics curator</li><li data-i18n="plans.sk8">Kazakh · Russian · English</li>
+          </ul>
+          <ul>
+            <li data-i18n="plans.sk1">SQL &amp; relational databases</li><li data-i18n="plans.sk2">Statistics</li><li data-i18n="plans.sk3">Programming fundamentals</li>
+            <li data-i18n="plans.sk5">Algorithms &amp; data structures</li><li data-i18n="act.work.title">Mathematics curator</li><li data-i18n="plans.sk8">Kazakh · Russian · English</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="glance-title">
       <div class="container">
         <div class="section-title reveal"><span class="num">01</span><h2 id="glance-title" data-i18n="home.glance">At a glance</h2></div>
-        <div class="grid grid-4">
-          <div class="card reveal"><p class="card-label" data-i18n="home.f1.label">Studying</p><p class="fact" data-i18n="home.f1">Information Systems, 3rd year</p></div>
-          <div class="card reveal"><p class="card-label" data-i18n="home.f2.label">School</p><p class="fact" data-i18n="home.f2">School No. 56, Aktobe</p></div>
-          <div class="card reveal"><p class="card-label" data-i18n="home.f3.label">Currently</p><p class="fact" data-i18n="home.f3">Mathematics curator for 11th-grade students</p></div>
-          <div class="card reveal"><p class="card-label" data-i18n="home.f4.label">Goal</p><p class="fact" data-i18n="home.f4">Become a strong data analyst</p></div>
+        <div class="bento">
+          <article class="card terminal b-term reveal" aria-labelledby="term-sr">
+            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>about_me.sql — psql</span></div>
+            <div class="term-body">
+              <p class="sr-only" id="term-sr" data-i18n="term.sr">Example database query about me: name Lyazzat, programme Information Systems, 3rd year, goal: data analyst.</p>
+              <pre aria-hidden="true" data-typer><span class="p">lyazzat=#</span> <span class="k">SELECT</span> name, programme, year, goal
+  <span class="k">FROM</span> students
+  <span class="k">WHERE</span> name = <span class="s">'Lyazzat'</span>;</pre>
+              <div class="term-result" aria-hidden="true">
+                <table>
+                  <caption data-i18n="term.rows">(1 row)</caption>
+                  <thead><tr><th>name</th><th>programme</th><th>year</th><th>goal</th></tr></thead>
+                  <tbody><tr><td data-i18n="term.name">Lyazzat N.</td><td data-i18n="term.programme">Information Systems</td><td>3</td><td data-i18n="term.goal">data analyst</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+          <div class="card b-stat reveal"><p class="stat-num" data-count="22">22</p><p class="stat-label" data-i18n="home.stat1">courses completed at KBTU</p></div>
+          <div class="card b-stat reveal"><p class="stat-num" data-count="6">6</p><p class="stat-label" data-i18n="home.stat2">courses this semester</p></div>
+          <div class="card b-stat reveal"><p class="stat-num" data-count="3">3</p><p class="stat-label" data-i18n="home.stat3">languages: Kazakh, Russian, English</p></div>
+          <div class="card b-stat reveal"><p class="card-label" data-i18n="home.f2.label">School</p><p class="fact" data-i18n="home.f2">School No. 56, Aktobe</p></div>
+          <div class="card b-stat reveal"><p class="card-label" data-i18n="home.f4.label">Goal</p><p class="fact" data-i18n="home.f4">Become a strong data analyst</p></div>
         </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="free-title">
-      <div class="container grid grid-2 align-center">
-        <div class="reveal">
-          <div class="section-title"><span class="num">02</span><h2 id="free-title" data-i18n="home.free">In my free time</h2></div>
-          <p data-i18n="home.free.text">I love reading, watching films and K-dramas, listening to music and walking outdoors.</p>
-          <p><a href="activities.html" data-internal data-i18n="home.free.link">More about life beyond study</a> →</p>
+      <div class="container">
+        <div class="grid grid-2 align-center mb-2">
+          <div class="reveal">
+            <div class="section-title"><span class="num">02</span><h2 id="free-title" data-i18n="home.free">In my free time</h2></div>
+            <p data-i18n="home.free.text">I love reading, watching films and K-dramas, listening to music and walking outdoors.</p>
+            <p><a href="activities.html" data-internal data-i18n="home.free.link">More about life beyond study</a> →</p>
+          </div>
+          <blockquote class="quote reveal"><p data-i18n="home.quote">Books, films, music and long walks — the best way to recharge.</p></blockquote>
         </div>
-        <blockquote class="quote reveal"><p data-i18n="home.quote">Books, films, music and long walks — the best way to recharge.</p></blockquote>
+        <div class="hobbies">
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0A2 2 0 0 0 6 22h13"/></svg></div><h3 data-i18n="act.h1.title">Reading</h3><p data-i18n="act.h1.text">A good book is a source of new ideas and rest.</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div><h3 data-i18n="act.h2.title">Films &amp; K-dramas</h3><p data-i18n="act.h2.text">I love strong stories and discovering other cultures.</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13" cy="4" r="2"/><path d="m9 22 2-7 3 3v4M7 12l3-4 4 2 3 3M10 8l-1 6"/></svg></div><h3 data-i18n="act.h3.title">Walks</h3><p data-i18n="act.h3.text">Long walks outdoors help me clear my head and recharge.</p></article>
+          <article class="card reveal"><div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3 data-i18n="act.h4.title">Music</h3><p data-i18n="act.h4.text">Music is with me both while studying and on walks.</p></article>
+        </div>
       </div>
     </section>
 
@@ -84,19 +148,41 @@
         <div class="callout reveal">
           <h2 data-i18n="home.callout.title">Want to talk?</h2>
           <p data-i18n="home.callout.text">If you have a question about my studies, projects or data analysis, write to my university email.</p>
-          <a class="btn btn-primary" href="contact.html" data-internal data-i18n="home.callout.btn">Contact page</a>
+          <a class="btn btn-primary" href="contact.html" data-internal><span data-i18n="home.callout.btn">Contact page</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         </div>
       </div>
     </section>
   </main>
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p data-i18n="footer.made">© 2026 Lyazzat Nurperzentova. Built as a Software Engineering project at KBTU.</p>
-      <p><a href="contact.html#privacy" data-internal data-i18n="footer.privacy">Privacy</a> · <a href="mailto:l_nurperzentova@kbtu.kz">l_nurperzentova@kbtu.kz</a></p>
+    <div class="container">
+      <p class="footer-big" data-i18n-html="footer.big_html">Let’s <em>talk data.</em></p>
+      <div class="footer-inner">
+        <p data-i18n="footer.made">© 2026 Lyazzat Nurperzentova. Built as a Software Engineering project at KBTU.</p>
+        <p><a href="contact.html#privacy" data-internal data-i18n="footer.privacy">Privacy</a> · <a href="mailto:l_nurperzentova@kbtu.kz">l_nurperzentova@kbtu.kz</a></p>
+      </div>
     </div>
   </footer>
+
+  <button type="button" class="icon-btn to-top js-only" data-to-top aria-label="Back to top" data-i18n-attr="aria-label:top;title:top" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <div class="palette" id="palette" hidden>
+    <div class="palette-backdrop" data-palette-close></div>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+      <h2 id="palette-title" class="sr-only" data-i18n="palette.title">Quick navigation</h2>
+      <input class="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list"
+             placeholder="Type a page or a command…" aria-label="Type a page or a command…" data-i18n-attr="placeholder:palette.placeholder;aria-label:palette.placeholder" autocomplete="off">
+      <ul class="palette-list" id="palette-list" role="listbox"></ul>
+      <p class="palette-hint" data-i18n="palette.hint">↑ ↓ to move · Enter to open · Esc to close</p>
+    </div>
+  </div>
+
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/features.js"></script>
 </body>
 </html>
 

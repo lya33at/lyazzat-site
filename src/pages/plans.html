@@ -9,10 +9,10 @@
 
       <section class="section" aria-labelledby="road-title">
         <div class="section-title reveal"><span class="num">01</span><h2 id="road-title" data-i18n="plans.road">{{plans.road}}</h2></div>
-        <ol class="timeline">
-          <li class="reveal"><span class="when" data-i18n="plans.now.when">{{plans.now.when}}</span><h3 data-i18n="plans.now.title">{{plans.now.title}}</h3><p data-i18n="plans.now.text">{{plans.now.text}}</p></li>
-          <li class="reveal"><span class="when" data-i18n="plans.next.when">{{plans.next.when}}</span><h3 data-i18n="plans.next.title">{{plans.next.title}}</h3><p data-i18n="plans.next.text">{{plans.next.text}}</p></li>
-          <li class="reveal"><span class="when" data-i18n="plans.later.when">{{plans.later.when}}</span><h3 data-i18n="plans.later.title">{{plans.later.title}}</h3><p data-i18n="plans.later.text">{{plans.later.text}}</p></li>
+        <ol class="roadmap" role="list">
+          <li class="card reveal"><span class="when" data-i18n="plans.now.when">{{plans.now.when}}</span><h3 data-i18n="plans.now.title">{{plans.now.title}}</h3><p data-i18n="plans.now.text">{{plans.now.text}}</p></li>
+          <li class="card reveal"><span class="when" data-i18n="plans.next.when">{{plans.next.when}}</span><h3 data-i18n="plans.next.title">{{plans.next.title}}</h3><p data-i18n="plans.next.text">{{plans.next.text}}</p></li>
+          <li class="card reveal"><span class="when" data-i18n="plans.later.when">{{plans.later.when}}</span><h3 data-i18n="plans.later.title">{{plans.later.title}}</h3><p data-i18n="plans.later.text">{{plans.later.text}}</p></li>
         </ol>
       </section>
 
@@ -33,10 +33,26 @@
 
       <section class="section" aria-labelledby="proj-title">
         <div class="section-title reveal"><span class="num">03</span><h2 id="proj-title" data-i18n="plans.proj">{{plans.proj}}</h2></div>
-        <article class="card reveal narrow">
-          <h3 data-i18n="plans.proj.title">{{plans.proj.title}}</h3>
-          <p data-i18n="plans.proj.text">{{plans.proj.text}}</p>
-        </article>
+        <div class="grid grid-2 align-start">
+          <article class="card reveal">
+            <h3 data-i18n="plans.proj.title">{{plans.proj.title}}</h3>
+            <p data-i18n="plans.proj.text">{{plans.proj.text}}</p>
+            <ul class="tags">
+              <li>HTML5</li><li>CSS</li><li>JavaScript</li><li>Python</li><li>Playwright</li><li>axe-core</li><li>Mermaid UML</li>
+            </ul>
+          </article>
+          <article class="card terminal reveal" aria-labelledby="stack-sr">
+            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>terminal</span></div>
+            <div class="term-body">
+              <p class="sr-only" id="stack-sr" data-i18n="plans.proj.sr">{{plans.proj.sr}}</p>
+              <pre aria-hidden="true"><span class="p">$</span> python3 tools/build.py
+<span class="s">built 6 pages</span>
+<span class="p">$</span> python3 tests/test_site.py
+<span class="s">PASS</span> TC-01 … <span class="s">PASS</span> TC-20
+<span class="k">20/20 passed</span></pre>
+            </div>
+          </article>
+        </div>
       </section>
     </div>
   </main>

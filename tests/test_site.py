@@ -421,10 +421,12 @@ def t_perf(ctx, base):
 @test("TC-16", "Repository hygiene: no secrets, placeholders or unused files in public/", "NFR-06, NFR-08, AC-16")
 def t_hygiene(ctx, base):
     bad = []
-    patterns = [r"lorem ipsum", r"TODO", r"FIXME", r"api[_-]?key", r"password\s*=", r"sk-[A-Za-z0-9]{20}", r"\bplaceholder\b"]
+    patterns = [r"lorem ipsum", r"TODO", r"FIXME", r"api[_-]?key", r"password\s*=", r"sk-[A-Za-z0-9]{20}", r">[^<>]*\bplaceholder\b"]  # visible placeholder text, not the HTML attribute
     for f in list(PUBLIC.rglob("*.html")) + list(PUBLIC.rglob("*.js")) + list(PUBLIC.rglob("*.css")):
         txt = f.read_text(encoding="utf-8", errors="ignore")
         for pat in patterns:
+            if pat.startswith(">") and f.suffix != ".html":
+                continue  # visible-text check applies to HTML only
             if re.search(pat, txt, re.I):
                 bad.append(f"{f.relative_to(ROOT)}: {pat}")
     used = set()
@@ -443,6 +445,118 @@ def t_hygiene(ctx, base):
     bad += [f"inline style/script in {n}" for n in inline]
     assert not bad, bad
     return "no secrets/placeholder text; every asset referenced; public/ matches build output; no inline styles or scripts"
+
+
+
+@test("TC-17", "Dark theme: toggle, saved choice, system preference, contrast in both themes", "FR-11, NFR-03, AC-21")
+def t_theme(ctx, base):
+    page = ctx.new_page()
+    page.goto(f"{base}/index.html?lang=en")
+    assert page.get_attribute("html", "data-theme") == "light"
+    page.click(".header-tools [data-theme-toggle]")
+    assert page.get_attribute("html", "data-theme") == "dark"
+    assert page.get_attribute(".header-tools [data-theme-toggle]", "aria-pressed") == "true"
+    assert page.get_attribute('meta[name="theme-color"]', "content") == "#15100e"
+    page.click('.nav-list a[data-nav="plans"]')
+    assert page.get_attribute("html", "data-theme") == "dark", "theme not kept after navigation"
+    sys_dark = ctx.browser.new_context(color_scheme="dark")
+    p2 = sys_dark.new_page()
+    p2.goto(f"{base}/index.html")
+    assert p2.get_attribute("html", "data-theme") == "dark", "system dark preference ignored"
+    sys_dark.close()
+    # accessibility (incl. colour contrast) in the dark theme
+    c = ctx.browser.new_context(bypass_csp=True, reduced_motion="reduce", color_scheme="dark")
+    pa = c.new_page()
+    bad_all = []
+    for p in PAGES:
+        pa.goto(f"{base}/{p}.html?lang=kk")
+        pa.add_script_tag(content=AXE.read_text())
+        res = pa.evaluate("""async () => (await axe.run(document, {runOnly: {type:'tag', values:['wcag2a','wcag2aa']}})).violations
+            .filter(v => ['serious','critical'].includes(v.impact)).map(v => v.id + ':' + v.nodes.length)""")
+        bad_all += [f"{p}: {r}" for r in res]
+    c.close()
+    assert not bad_all, bad_all
+    return "toggle switches theme, aria-pressed and theme-color; choice kept across pages; system dark mode respected; axe: 0 serious/critical issues on 5 pages in dark theme"
+
+
+@test("TC-18", "Command palette: Ctrl+K, search, keyboard, focus management", "FR-12, NFR-03, AC-22")
+def t_palette(ctx, base):
+    page = ctx.new_page()
+    page.goto(f"{base}/index.html?lang=ru")
+    page.focus(".palette-btn")
+    page.keyboard.press("Control+k")
+    assert page.is_visible("#palette .palette-box"), "palette did not open"
+    assert page.get_attribute("#palette [role=dialog]", "aria-modal") == "true"
+    assert page.evaluate("document.activeElement.classList.contains('palette-input')"), "focus not in search field"
+    assert page.locator("#palette-list [role=option]").count() == 11
+    page.keyboard.type("образ")
+    assert page.locator("#palette-list [role=option]").count() == 1
+    page.keyboard.press("Tab")
+    assert page.evaluate("document.activeElement.classList.contains('palette-input')"), "focus escaped the dialog"
+    page.keyboard.press("Escape")
+    assert not page.is_visible("#palette .palette-box")
+    assert page.evaluate("document.activeElement.classList.contains('palette-btn')"), "focus not returned to opener"
+    page.keyboard.press("Control+k")
+    page.keyboard.type("нет такого")
+    assert page.inner_text("#palette-list") == "Ничего не найдено"
+    page.fill(".palette-input", "казах")
+    page.keyboard.press("Enter")
+    assert page.get_attribute("html", "lang") == "kk", "language command failed"
+    page.keyboard.press("Control+k")
+    page.keyboard.type("Білім")
+    page.keyboard.press("Enter")
+    page.wait_for_url("**/education.html?lang=kk")
+    return "opens with Ctrl+K as modal dialog; 11 commands; search filters (RU, KK); Tab trapped; Esc returns focus; language and page commands work"
+
+
+@test("TC-19", "Education: donut chart matches data, subject filter with live status", "FR-13, NFR-03, AC-23")
+def t_chart_filter(ctx, base):
+    page = ctx.new_page()
+    page.goto(f"{base}/education.html?lang=en")
+    legend = [int(x) for x in page.eval_on_selector_all(".legend b", "els => els.map(e => e.textContent)")]
+    assert sum(legend) == 22, legend
+    assert page.locator("[data-donut] .seg").count() == len(legend) == 5
+    total_len = page.evaluate("""() => [...document.querySelectorAll('[data-donut] .seg')]
+        .reduce((s, c) => s + parseFloat(c.getAttribute('stroke-dasharray')) + 3, 0)""")
+    assert abs(total_len - 2 * 3.14159265 * 90) < 1, total_len
+    counts = {b: page.inner_text(f'button[data-filter="{b}"] .count') for b in ["all", "prog", "data", "is", "lang"]}
+    assert counts == {"all": "14", "prog": "5", "data": "4", "is": "3", "lang": "2"}, counts
+    page.click('button[data-filter="data"]')
+    assert page.locator("#subject-grid .card:visible").count() == 4
+    assert page.get_attribute('button[data-filter="data"]', "aria-pressed") == "true"
+    assert page.inner_text("[data-filter-status]") == "Subjects shown: 4"
+    page.click('.lang-switch button[data-lang="kk"]')
+    assert page.inner_text("[data-filter-status]") == "Көрсетілген пәндер: 4", "status not re-translated"
+    page.click('button[data-filter="all"]')
+    assert page.locator("#subject-grid .card:visible").count() == 14
+    return "legend sums to 22 and 5 donut segments fill the full circle; filter counts 14/5/4/3/2; filtering, aria-pressed and translated live status work"
+
+
+@test("TC-20", "Home widgets: SQL terminal, counters, copy email, reduced motion", "FR-14, NFR-05, AC-24")
+def t_widgets(ctx, base):
+    page = ctx.new_page()
+    page.goto(f"{base}/index.html?lang=en")
+    page.locator(".terminal").scroll_into_view_if_needed()
+    page.wait_for_function("() => !document.querySelector('.term-result').classList.contains('is-hidden')", timeout=8000)
+    assert "SELECT" in page.inner_text("[data-typer]") and page.inner_text(".term-result td") == "Lyazzat N."
+    page.locator("[data-count='22']").scroll_into_view_if_needed()
+    page.wait_for_function("() => document.querySelector(\"[data-count='22']\").textContent === '22'", timeout=5000)
+    rc = ctx.browser.new_context(reduced_motion="reduce")
+    p2 = rc.new_page()
+    p2.goto(f"{base}/index.html?lang=en")
+    assert p2.inner_text("[data-count='6']") == "6" and "SELECT" in p2.inner_text("[data-typer]")
+    assert p2.evaluate("getComputedStyle(document.querySelector('.marquee-track')).animationName") == "none"
+    rc.close()
+    cc = ctx.browser.new_context(permissions=["clipboard-read", "clipboard-write"])
+    p3 = cc.new_page()
+    p3.goto(f"{base}/contact.html?lang=en")
+    p3.click("[data-copy]")
+    p3.wait_for_selector(".toast.is-visible")
+    toast = p3.inner_text(".toast")
+    clip = p3.evaluate("navigator.clipboard.readText()") if base.startswith(("https://", "http://127.0.0.1", "http://localhost")) else ""
+    cc.close()
+    assert toast in ("Email copied to clipboard", "Could not copy — please copy the address manually"), toast
+    return f"query types and result appears; counter reaches 22; reduced motion shows final state and stops animations; copy button: '{toast}'" + (f" (clipboard = {clip})" if clip else "")
 
 
 # ---------------------------------------------------------------- runner

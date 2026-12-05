@@ -9,8 +9,15 @@
 
       <div class="section grid grid-2 align-start">
         <section class="card reveal" aria-labelledby="email-title">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
           <p class="card-label" id="email-title" data-i18n="contact.email.label">{{contact.email.label}}</p>
-          <p class="fact"><a href="mailto:l_nurperzentova@kbtu.kz">l_nurperzentova@kbtu.kz</a></p>
+          <p class="email-big"><a href="mailto:l_nurperzentova@kbtu.kz">l_nurperzentova@kbtu.kz</a></p>
+          <div class="copy-row">
+            <button type="button" class="btn btn-primary js-only" data-copy="l_nurperzentova@kbtu.kz">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <span data-i18n="contact.copy">{{contact.copy}}</span></button>
+            <a class="btn btn-ghost" href="mailto:l_nurperzentova@kbtu.kz" data-i18n="contact.write">{{contact.write}}</a>
+          </div>
         </section>
 
         <section class="card reveal" aria-labelledby="form-title">
@@ -28,12 +35,13 @@
               <p class="error" id="email-error" aria-live="polite"></p>
             </div>
             <div class="field">
-              <label for="message" data-i18n="contact.msg">{{contact.msg}}</label>
+              <label for="message"><span data-i18n="contact.msg">{{contact.msg}}</span> <span class="counter" data-counter aria-hidden="true">0 / 1000</span></label>
               <textarea id="message" name="message" maxlength="1000" required aria-describedby="message-error"></textarea>
               <p class="error" id="message-error" aria-live="polite"></p>
             </div>
             <p class="form-note" data-i18n="contact.note">{{contact.note}}</p>
-            <button class="btn btn-primary" type="submit" data-i18n="contact.send">{{contact.send}}</button>
+            <button class="btn btn-primary" type="submit"><span data-i18n="contact.send">{{contact.send}}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </section>

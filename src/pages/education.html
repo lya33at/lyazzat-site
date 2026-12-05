@@ -9,7 +9,7 @@
 
       <section class="section" aria-labelledby="path-title">
         <div class="section-title reveal"><span class="num">01</span><h2 id="path-title" data-i18n="edu.path">{{edu.path}}</h2></div>
-        <ol class="timeline">
+        <ol class="timeline" data-timeline>
           <li class="reveal">
             <span class="when" data-i18n="edu.kbtu.when">{{edu.kbtu.when}}</span>
             <h3 data-i18n="edu.kbtu.title">{{edu.kbtu.title}}</h3>
@@ -23,49 +23,112 @@
         </ol>
       </section>
 
+      <section class="section" aria-labelledby="chart-title">
+        <div class="section-title reveal"><span class="num">02</span><h2 id="chart-title" data-i18n="chart.title">{{chart.title}}</h2></div>
+        <p class="lead reveal mb-2" data-i18n="chart.lead">{{chart.lead}}</p>
+        <div class="card chart-wrap reveal">
+          <svg class="donut js-only" viewBox="0 0 240 240" aria-hidden="true" data-donut>
+            <circle class="track" cx="120" cy="120" r="90"></circle>
+            <text class="donut-total" x="120" y="124" text-anchor="middle" dominant-baseline="middle">22</text>
+            <text class="donut-sub" x="120" y="156" text-anchor="middle" data-i18n="chart.total">{{chart.total}}</text>
+          </svg>
+          <ul class="legend" aria-label="{{chart.title}}" data-i18n-attr="aria-label:chart.title">
+            <li data-seg="0"><i class="l1" aria-hidden="true"></i><span data-i18n="edu.g1">{{edu.g1}}</span><b>6</b></li>
+            <li data-seg="1"><i class="l2" aria-hidden="true"></i><span data-i18n="edu.g2">{{edu.g2}}</span><b>5</b></li>
+            <li data-seg="2"><i class="l3" aria-hidden="true"></i><span data-i18n="edu.g3">{{edu.g3}}</span><b>3</b></li>
+            <li data-seg="3"><i class="l4" aria-hidden="true"></i><span data-i18n="edu.g4">{{edu.g4}}</span><b>6</b></li>
+            <li data-seg="4"><i class="l5" aria-hidden="true"></i><span data-i18n="chart.pe">{{chart.pe}}</span><b>2</b></li>
+          </ul>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="subj-title">
-        <div class="section-title reveal"><span class="num">02</span><h2 id="subj-title" data-i18n="edu.subjects">{{edu.subjects}}</h2></div>
+        <div class="section-title reveal"><span class="num">03</span><h2 id="subj-title" data-i18n="edu.subjects">{{edu.subjects}}</h2></div>
         <p class="lead reveal mb-2" data-i18n="edu.subjects.lead">{{edu.subjects.lead}}</p>
-        <div class="grid grid-2">
-          <article class="card reveal">
-            <h3 data-i18n="edu.g1">{{edu.g1}}</h3>
-            <ul class="subject-list">
-              <li><strong data-i18n="edu.s.pp">{{edu.s.pp}}</strong><span data-i18n="edu.s.pp.d">{{edu.s.pp.d}}</span></li>
-              <li><strong data-i18n="edu.s.ads">{{edu.s.ads}}</strong><span data-i18n="edu.s.ads.d">{{edu.s.ads.d}}</span></li>
-              <li><strong data-i18n="edu.s.oop">{{edu.s.oop}}</strong><span data-i18n="edu.s.oop.d">{{edu.s.oop.d}}</span></li>
-              <li><strong data-i18n="edu.s.ds">{{edu.s.ds}}</strong><span data-i18n="edu.s.ds.d">{{edu.s.ds.d}}</span></li>
-              <li><strong data-i18n="edu.s.arch">{{edu.s.arch}}</strong><span data-i18n="edu.s.arch.d">{{edu.s.arch.d}}</span></li>
-            </ul>
+        <div class="filters js-only" role="group" aria-label="{{filter.label}}" data-i18n-attr="aria-label:filter.label" aria-controls="subject-grid">
+          <button type="button" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">{{filter.all}}</span><span class="count"></span></button>
+          <button type="button" data-filter="prog" aria-pressed="false"><span data-i18n="edu.g1">{{edu.g1}}</span><span class="count"></span></button>
+          <button type="button" data-filter="data" aria-pressed="false"><span data-i18n="edu.g2">{{edu.g2}}</span><span class="count"></span></button>
+          <button type="button" data-filter="is" aria-pressed="false"><span data-i18n="edu.g3">{{edu.g3}}</span><span class="count"></span></button>
+          <button type="button" data-filter="lang" aria-pressed="false"><span data-i18n="edu.g4">{{edu.g4}}</span><span class="count"></span></button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-filter-status></p>
+        <div class="grid grid-3 subject-grid" id="subject-grid">
+          <article class="card reveal" data-cat="prog">
+            <p class="card-label" data-i18n="edu.g1">{{edu.g1}}</p>
+            <h3 data-i18n="edu.s.pp">{{edu.s.pp}}</h3>
+            <p data-i18n="edu.s.pp.d">{{edu.s.pp.d}}</p>
           </article>
-          <article class="card reveal">
-            <h3 data-i18n="edu.g2">{{edu.g2}}</h3>
-            <ul class="subject-list">
-              <li><strong data-i18n="edu.s.db">{{edu.s.db}}</strong><span data-i18n="edu.s.db.d">{{edu.s.db.d}}</span></li>
-              <li><strong data-i18n="edu.s.stat">{{edu.s.stat}}</strong><span data-i18n="edu.s.stat.d">{{edu.s.stat.d}}</span></li>
-              <li><strong data-i18n="edu.s.calc">{{edu.s.calc}}</strong><span data-i18n="edu.s.calc.d">{{edu.s.calc.d}}</span></li>
-              <li><strong data-i18n="edu.s.la">{{edu.s.la}}</strong><span data-i18n="edu.s.la.d">{{edu.s.la.d}}</span></li>
-            </ul>
+          <article class="card reveal" data-cat="prog">
+            <p class="card-label" data-i18n="edu.g1">{{edu.g1}}</p>
+            <h3 data-i18n="edu.s.ads">{{edu.s.ads}}</h3>
+            <p data-i18n="edu.s.ads.d">{{edu.s.ads.d}}</p>
           </article>
-          <article class="card reveal">
-            <h3 data-i18n="edu.g3">{{edu.g3}}</h3>
-            <ul class="subject-list">
-              <li><strong data-i18n="edu.s.ict">{{edu.s.ict}}</strong><span data-i18n="edu.s.ict.d">{{edu.s.ict.d}}</span></li>
-              <li><strong data-i18n="edu.s.ea">{{edu.s.ea}}</strong><span data-i18n="edu.s.ea.d">{{edu.s.ea.d}}</span></li>
-              <li><strong data-i18n="edu.s.web">{{edu.s.web}}</strong><span data-i18n="edu.s.web.d">{{edu.s.web.d}}</span></li>
-            </ul>
+          <article class="card reveal" data-cat="prog">
+            <p class="card-label" data-i18n="edu.g1">{{edu.g1}}</p>
+            <h3 data-i18n="edu.s.oop">{{edu.s.oop}}</h3>
+            <p data-i18n="edu.s.oop.d">{{edu.s.oop.d}}</p>
           </article>
-          <article class="card reveal">
-            <h3 data-i18n="edu.g4">{{edu.g4}}</h3>
-            <ul class="subject-list">
-              <li><strong data-i18n="edu.s.lang">{{edu.s.lang}}</strong><span data-i18n="edu.s.lang.d">{{edu.s.lang.d}}</span></li>
-              <li><strong data-i18n="edu.s.hum">{{edu.s.hum}}</strong><span data-i18n="edu.s.hum.d">{{edu.s.hum.d}}</span></li>
-            </ul>
+          <article class="card reveal" data-cat="prog">
+            <p class="card-label" data-i18n="edu.g1">{{edu.g1}}</p>
+            <h3 data-i18n="edu.s.ds">{{edu.s.ds}}</h3>
+            <p data-i18n="edu.s.ds.d">{{edu.s.ds.d}}</p>
+          </article>
+          <article class="card reveal" data-cat="prog">
+            <p class="card-label" data-i18n="edu.g1">{{edu.g1}}</p>
+            <h3 data-i18n="edu.s.arch">{{edu.s.arch}}</h3>
+            <p data-i18n="edu.s.arch.d">{{edu.s.arch.d}}</p>
+          </article>
+          <article class="card reveal" data-cat="data">
+            <p class="card-label" data-i18n="edu.g2">{{edu.g2}}</p>
+            <h3 data-i18n="edu.s.db">{{edu.s.db}}</h3>
+            <p data-i18n="edu.s.db.d">{{edu.s.db.d}}</p>
+          </article>
+          <article class="card reveal" data-cat="data">
+            <p class="card-label" data-i18n="edu.g2">{{edu.g2}}</p>
+            <h3 data-i18n="edu.s.stat">{{edu.s.stat}}</h3>
+            <p data-i18n="edu.s.stat.d">{{edu.s.stat.d}}</p>
+          </article>
+          <article class="card reveal" data-cat="data">
+            <p class="card-label" data-i18n="edu.g2">{{edu.g2}}</p>
+            <h3 data-i18n="edu.s.calc">{{edu.s.calc}}</h3>
+            <p data-i18n="edu.s.calc.d">{{edu.s.calc.d}}</p>
+          </article>
+          <article class="card reveal" data-cat="data">
+            <p class="card-label" data-i18n="edu.g2">{{edu.g2}}</p>
+            <h3 data-i18n="edu.s.la">{{edu.s.la}}</h3>
+            <p data-i18n="edu.s.la.d">{{edu.s.la.d}}</p>
+          </article>
+          <article class="card reveal" data-cat="is">
+            <p class="card-label" data-i18n="edu.g3">{{edu.g3}}</p>
+            <h3 data-i18n="edu.s.ict">{{edu.s.ict}}</h3>
+            <p data-i18n="edu.s.ict.d">{{edu.s.ict.d}}</p>
+          </article>
+          <article class="card reveal" data-cat="is">
+            <p class="card-label" data-i18n="edu.g3">{{edu.g3}}</p>
+            <h3 data-i18n="edu.s.ea">{{edu.s.ea}}</h3>
+            <p data-i18n="edu.s.ea.d">{{edu.s.ea.d}}</p>
+          </article>
+          <article class="card reveal" data-cat="is">
+            <p class="card-label" data-i18n="edu.g3">{{edu.g3}}</p>
+            <h3 data-i18n="edu.s.web">{{edu.s.web}}</h3>
+            <p data-i18n="edu.s.web.d">{{edu.s.web.d}}</p>
+          </article>
+          <article class="card reveal" data-cat="lang">
+            <p class="card-label" data-i18n="edu.g4">{{edu.g4}}</p>
+            <h3 data-i18n="edu.s.lang">{{edu.s.lang}}</h3>
+            <p data-i18n="edu.s.lang.d">{{edu.s.lang.d}}</p>
+          </article>
+          <article class="card reveal" data-cat="lang">
+            <p class="card-label" data-i18n="edu.g4">{{edu.g4}}</p>
+            <h3 data-i18n="edu.s.hum">{{edu.s.hum}}</h3>
+            <p data-i18n="edu.s.hum.d">{{edu.s.hum.d}}</p>
           </article>
         </div>
       </section>
 
       <section class="section" aria-labelledby="now-title">
-        <div class="section-title reveal"><span class="num">03</span><h2 id="now-title" data-i18n="edu.now">{{edu.now}}</h2></div>
+        <div class="section-title reveal"><span class="num">04</span><h2 id="now-title" data-i18n="edu.now">{{edu.now}}</h2></div>
         <ul class="tags reveal">
           <li data-i18n="edu.now.1">{{edu.now.1}}</li>
           <li data-i18n="edu.now.2">{{edu.now.2}}</li>
