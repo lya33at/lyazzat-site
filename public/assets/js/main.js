@@ -207,6 +207,19 @@
       var mailto = "mailto:" + TO +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(body);
+      var action = ev.submitter ? ev.submitter.value : "gmail";
+      if (action === "gmail") {
+        window.open("https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(TO) + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body), "_blank", "noopener,noreferrer");
+        status.textContent = t(currentLang, "contact.gmailStatus");
+        return;
+      }
+      if (action === "copy") {
+        var draft = "To: " + TO + "\nSubject: " + subject + "\n\n" + body;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(draft).then(function () { status.textContent = t(currentLang, "contact.copiedMessage"); }, function () { status.textContent = t(currentLang, "contact.copyFailed"); });
+        } else { status.textContent = t(currentLang, "contact.copyFailed"); }
+        return;
+      }
       if (mailto.length > MAX_MAILTO) {
         setError("message", "contact.err.long");
         form.elements.message.focus();
